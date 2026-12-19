@@ -10,6 +10,12 @@ export const gpu: Lesson = {
   ],
   sources: [
     {
+      title: "Intel · Unreal Engine profiling",
+      supports: "Game logic and CPU submission of rendering work",
+      url: "https://www.intel.com/content/www/us/en/developer/articles/technical/unreal-engine-optimization-profiling-fundamentals.html",
+      reviewedOn: "2026-12-19",
+    },
+    {
       title: "Microsoft · Direct3D pipeline",
       supports: "Vertex processing, rasterization and pixel shading",
       url: "https://learn.microsoft.com/en-us/windows/win32/direct3d11/overviews-direct3d-11-graphics-pipeline",

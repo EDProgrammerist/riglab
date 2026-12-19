@@ -465,3 +465,9 @@ progress::-webkit-progress-value {
 .stage:focus-visible {
   outline-offset: -4px;
 }
+:root {
+  --intake: #006b9f;
+}
+:root[data-theme="dark"] {
+  --intake: #79e5ff;
+}

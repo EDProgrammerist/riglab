@@ -10,6 +10,18 @@ export const airflow: Lesson = {
   ],
   sources: [
     {
+      title: "Intel · Thermal management",
+      supports: "Heatsink transfer and case ventilation",
+      url: "https://www.intel.com/content/www/us/en/support/articles/000006744/processors/intel-processors.html",
+      reviewedOn: "2026-12-19",
+    },
+    {
+      title: "Noctua · Airflow setups",
+      supports: "Example front intake with rear and top exhaust",
+      url: "https://www.noctua.at/en/support/faqs/airflow-guide-setup-ideas",
+      reviewedOn: "2026-12-19",
+    },
+    {
       title: "Intel · PC cooling",
       supports: "Heat transfer, processor cooling and case ventilation",
       url: "https://www.intel.com/content/www/us/en/gaming/resources/pc-cooling-the-importance-of-keeping-your-pc-cool.html",

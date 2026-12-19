@@ -10,6 +10,12 @@ export const anatomy: Lesson = {
   ],
   sources: [
     {
+      title: "Intel · Unreal Engine profiling",
+      supports: "Game logic and CPU submission of rendering work",
+      url: "https://www.intel.com/content/www/us/en/developer/articles/technical/unreal-engine-optimization-profiling-fundamentals.html",
+      reviewedOn: "2026-12-19",
+    },
+    {
       title: "Intel · Power supplies",
       supports: "Conversion, power connectors and capacity",
       url: "https://www.intel.com/content/www/us/en/gaming/resources/power-supply.html",

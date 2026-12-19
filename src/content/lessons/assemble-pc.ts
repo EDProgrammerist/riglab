@@ -89,7 +89,7 @@ export const assembly: Lesson = {
       explanation:
         "Compare the assembly with each manual before startup. Review mounting, cooler attachment, required connections and fan clearance. Resolve uncertainties with the manufacturer.",
       diagramDescription:
-        "A checklist highlights mounting points, connections and clear fan space.",
+        "A checklist beside the case covers mounting, connections and fan clearance.",
       scene: "assemble-pc",
       variant: "preflight",
       durationMs: 14000,

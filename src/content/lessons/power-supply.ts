@@ -8,6 +8,12 @@ export const power: Lesson = {
   takeaways: ["Check power capacity and connector requirements separately."],
   sources: [
     {
+      title: "Corsair · PSU efficiency",
+      supports: "AC input and DC output",
+      url: "https://help.corsair.com/hc/en-us/articles/14641912717453-PSU-Efficiency-Ratings-Explained",
+      reviewedOn: "2026-12-19",
+    },
+    {
       title: "Intel · Power supplies",
       supports: "Conversion, power connectors and capacity",
       url: "https://www.intel.com/content/www/us/en/gaming/resources/power-supply.html",

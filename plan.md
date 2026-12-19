@@ -145,12 +145,12 @@ Every task must end in a coherent testable change. Use the paths and type contra
 **Consumes:** Player, original illustration primitives and variant keys.  
 **Produces:** All eight lessons complete, fact-reviewed and independently accessible.
 
-- [ ] Test each of the seven new scene keys resolves every declared variant; step title/description changes appropriately; unknown variants fail safely. Add catalog test expecting 8 ordered unique lessons, 4–7 steps each, nonempty reviewed source refs and takeaways.
-- [ ] Implement CPU, GPU and motherboard scenes. Use instruction/data movement, simplified frame pipeline and socket/slot labels only where those relationships are conceptually correct.
-- [ ] Implement memory/storage and PSU scenes. Explain roles and conceptual data/power paths without unverified numbers or universal connector claims.
-- [ ] Implement airflow and conceptual assembly scenes. Use distinct airflow direction and component placement views for specific steps; do not present fictional thermal estimates or unreviewed electrical instructions.
-- [ ] Fact-check each lesson's statements and illustration details against appropriate primary sources; attach source refs and review dates. Use manufacturer docs for exact assembly/safety instructions; otherwise keep content conceptual. Review artwork provenance and label simplifications.
-- [ ] Run tests and production build; manually step through each lesson at desktop and phone sizes, with at least one reduced-motion check per scene. Fix rendering defects. Expected: all course lessons accessible, accurate and polished; no incomplete-release placeholders.
+- [x] Test each of the seven new scene keys resolves every declared variant; step title/description changes appropriately; unknown variants fail safely. Add catalog test expecting 8 ordered unique lessons, 4–7 steps each, nonempty reviewed source refs and takeaways.
+- [x] Implement CPU, GPU and motherboard scenes. Use instruction/data movement, simplified frame pipeline and socket/slot labels only where those relationships are conceptually correct.
+- [x] Implement memory/storage and PSU scenes. Explain roles and conceptual data/power paths without unverified numbers or universal connector claims.
+- [x] Implement airflow and conceptual assembly scenes. Use distinct airflow direction and component placement views for specific steps; do not present fictional thermal estimates or unreviewed electrical instructions.
+- [x] Fact-check each lesson's statements and illustration details against appropriate primary sources; attach source refs and review dates. Use manufacturer docs for exact assembly/safety instructions; otherwise keep content conceptual. Review artwork provenance and label simplifications.
+- [x] Run tests and production build; manually step through each lesson at desktop and phone sizes, with at least one reduced-motion check per scene. Fix rendering defects. Expected: all course lessons accessible, accurate and polished; no incomplete-release placeholders.
 
 ### Task 7 — Compatibility lab
 

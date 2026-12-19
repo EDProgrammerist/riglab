@@ -10,6 +10,12 @@ export const cpu: Lesson = {
   ],
   sources: [
     {
+      title: "Intel · Threads",
+      supports: "Parallel instruction streams on processor cores",
+      url: "https://www.intel.com/content/www/us/en/gaming/resources/hyper-threading.html",
+      reviewedOn: "2026-12-19",
+    },
+    {
       title: "AWS · CPU architecture",
       supports: "Instruction stages, cores, registers and cache",
       url: "https://aws.amazon.com/what-is/cpu/",
