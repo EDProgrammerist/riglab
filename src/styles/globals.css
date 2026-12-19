@@ -471,3 +471,65 @@ progress::-webkit-progress-value {
 :root[data-theme="dark"] {
   --intake: #79e5ff;
 }
+
+.labs {
+  max-width: 1152px;
+  margin: 32px auto;
+}
+.lab-link {
+  display: block;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.lab-link p {
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 24px;
+  background: var(--surface-canvas);
+}
+.lab-controls {
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  background: var(--surface-panel);
+  font-size: 15px;
+}
+.lab-controls select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.lab-controls [role="status"] {
+  font-weight: 600;
+  font-size: 18px;
+}
+[data-result="incompatible"] {
+  color: var(--danger);
+}
+[data-result="compatible"] {
+  color: var(--accent);
+}
+[data-result="unknown"] {
+  color: var(--warning);
+}
+@media (max-width: 900px) {
+  .lab-grid {
+    grid-template-columns: 100%;
+  }
+  .lab-controls {
+    padding: 16px;
+  }
+}
+.lab-grid .stage {
+  align-self: stretch;
+  display: grid;
+  align-items: center;
+}

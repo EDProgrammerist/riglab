@@ -29,6 +29,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
           <nav aria-label="Primary">
             <NavLink to="/learn/pc-anatomy">Learn</NavLink>
+            <NavLink to="/labs">Labs</NavLink>
           </nav>
           <Preferences />
         </div>

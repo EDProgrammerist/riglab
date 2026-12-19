@@ -159,10 +159,10 @@ Every task must end in a coherent testable change. Use the paths and type contra
 **Consumes:** Fictional part and rule contracts from tech-stack.md; shared diagram/UI components.  
 **Produces:** `evaluateCompatibility(selection): readonly RuleResult[]`, `/labs`, `/labs/compatibility`.
 
-- [ ] Unit tests: CPU-A/Board-A/Memory-5 → compatible, compatible; CPU-B/Board-A/Memory-4 → incompatible, incompatible; missing CPU/board/memory selection → applicable not-selected; Board-U with selected CPU/memory → unknown, unknown. Add cases where only one rule fails and unknown cannot override a known mismatch.
-- [ ] Implement pure rules over fictional catalog exactly as scoped. Result explains each rule; overall summary distinguishes mismatch, insufficient information and modeled checks pass, never general compatibility.
-- [ ] Add UI tests for selecting each part, changing a selection, clear/reset and status text (not solely color). Build accessible selects plus schematic highlighting the CPU–socket and RAM–slot relationships, known limitations and persistent fictional-parts notice.
-- [ ] Run tests/browser at mobile and desktop. Expected: correct immediate outcomes and explanations, no shopping data or unsupported hardware claims.
+- [x] Unit tests: CPU-A/Board-A/Memory-5 → compatible, compatible; CPU-B/Board-A/Memory-4 → incompatible, incompatible; missing CPU/board/memory selection → applicable not-selected; Board-U with selected CPU/memory → unknown, unknown. Add cases where only one rule fails and unknown cannot override a known mismatch.
+- [x] Implement pure rules over fictional catalog exactly as scoped. Result explains each rule; overall summary distinguishes mismatch, insufficient information and modeled checks pass, never general compatibility.
+- [x] Add UI tests for selecting each part, changing a selection, clear/reset and status text (not solely color). Build accessible selects plus schematic highlighting the CPU–socket and RAM–slot relationships, known limitations and persistent fictional-parts notice.
+- [x] Run tests/browser at mobile and desktop. Expected: correct immediate outcomes and explanations, no shopping data or unsupported hardware claims.
 
 ### Task 8 — Airflow lab
 

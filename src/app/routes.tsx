@@ -1,6 +1,11 @@
+import { lazy, Suspense } from "react";
 import { Link, Navigate, Route, Routes, useParams } from "react-router";
 import { getLesson } from "../content";
 import { LearnPage } from "../features/course/LearnPage";
+const LabsPage = lazy(() => import("../features/labs/LabsPage"));
+const CompatibilityLab = lazy(
+  () => import("../features/labs/compatibility/CompatibilityLab"),
+);
 function NotFound() {
   return (
     <section className="intro">
@@ -18,10 +23,14 @@ function LessonRoute() {
 }
 export function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/learn/pc-anatomy" replace />} />
-      <Route path="/learn/:lessonId" element={<LessonRoute />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <Suspense fallback={<p role="status">Loading…</p>}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/learn/pc-anatomy" replace />} />
+        <Route path="/learn/:lessonId" element={<LessonRoute />} />
+        <Route path="*" element={<NotFound />} />
+        <Route path="/labs" element={<LabsPage />} />
+        <Route path="/labs/compatibility" element={<CompatibilityLab />} />
+      </Routes>
+    </Suspense>
   );
 }
