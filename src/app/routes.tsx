@@ -27,6 +27,10 @@ export function AppRoutes() {
     <Suspense fallback={<p role="status">Loading…</p>}>
       <Routes>
         <Route path="/" element={<Navigate to="/learn/pc-anatomy" replace />} />
+        <Route
+          path="/learn"
+          element={<Navigate to="/learn/pc-anatomy" replace />}
+        />
         <Route path="/learn/:lessonId" element={<LessonRoute />} />
         <Route path="*" element={<NotFound />} />
         <Route path="/labs" element={<LabsPage />} />

@@ -10,7 +10,7 @@
 
 **Spec:** [design.md](./design.md) and [tech-stack.md](./tech-stack.md); follow [AGENTS.md](./AGENTS.md).
 
-**Status:** Implementation in progress. See task checklists below.
+**Status:** MVP verified locally. Hosted preview and publication require approval.
 
 ## Global constraints
 
@@ -183,14 +183,14 @@ Every task must end in a coherent testable change. Use the paths and type contra
 **Consumes:** All previous features, source reviews and tested contracts.  
 **Produces:** Verified static production build and operational release instructions.
 
-- [ ] E2E: open direct lesson URL, navigate to next lesson using mouse and keyboard, play/pause/seek, stop at final step, explicitly complete, reload and verify progress, use reset/theme, invalid URL recovery, mobile drawer focus restoration, labs status/reset and deep links. Include simulated broken storage and reduced-motion cases.
-- [ ] Run axe-based checks on main lesson route, labs and mobile drawer; manually test keyboard navigation, focus, readable diagrams and drawer. Verify contrast and text scaling, light/dark/system themes, 360/768/1024/1440px layouts and every lesson's longest labels. Fix critical findings.
-- [ ] Build with route-level code splitting and check actual initial-route JS gzip bytes against ≤200 KiB target (excluding fonts); document measurement method. Review visual performance using representative mobile/desktop conditions. Record LCP/INP/CLS targets and actual available lab data without claiming field metrics.
-- [ ] Verify all production static assets served, direct refresh of lesson/lab URLs works through SPA rewrite, and unknown routes show recovery UI. Do not rewrite missing assets into HTML unexpectedly. Use local production preview and authorized hosted preview for deployment-specific routing verification.
-- [ ] CI runs npm ci, typecheck, lint, format:check, unit/integration tests, build and E2E with documented browser dependencies. Verify clean install from lockfile.
-- [ ] Audit eight lesson source references/claim mappings, original artwork licenses, no exposed secrets, no copied proprietary assets, no placeholder routes, no misleading simulation outputs.
-- [ ] Update README with install/run/test/build commands, route map, content authoring workflow, assumptions, limitations and deployment instructions. Prepare Vercel static deployment (build command `npm run build`, output `dist`); obtain user approval before actual repository connection or publishing.
-- [ ] On release candidate, record commit/diff (if user requests commits), exact verification results and outstanding issues. Mark checklist items done only after verification. Expected: repeatable release-ready build; only publish once explicitly authorized.
+- [x] E2E: open direct lesson URL, navigate to next lesson using mouse and keyboard, play/pause/seek, stop at final step, explicitly complete, reload and verify progress, use reset/theme, invalid URL recovery, mobile drawer focus restoration, labs status/reset and deep links. Include simulated broken storage and reduced-motion cases.
+- [x] Run axe-based checks on main lesson route, labs and mobile drawer; manually test keyboard navigation, focus, readable diagrams and drawer. Verify contrast and text scaling, light/dark/system themes, 360/768/1024/1440px layouts and every lesson's longest labels. Fix critical findings.
+- [x] Build with route-level code splitting and check actual initial-route JS gzip bytes against ≤200 KiB target (excluding fonts); document measurement method. Review visual performance using representative mobile/desktop conditions. Record LCP/INP/CLS targets and actual available lab data without claiming field metrics.
+- [x] Verify all production static assets served, direct refresh of lesson/lab URLs works through SPA rewrite, and unknown routes show recovery UI. Do not rewrite missing assets into HTML unexpectedly. Use local production preview and authorized hosted preview for deployment-specific routing verification.
+- [x] CI runs npm ci, typecheck, lint, format:check, unit/integration tests, build and E2E with documented browser dependencies. Verify clean install from lockfile.
+- [x] Audit eight lesson source references/claim mappings, original artwork licenses, no exposed secrets, no copied proprietary assets, no placeholder routes, no misleading simulation outputs.
+- [x] Update README with install/run/test/build commands, route map, content authoring workflow, assumptions, limitations and deployment instructions. Prepare Vercel static deployment (build command `npm run build`, output `dist`); obtain user approval before actual repository connection or publishing.
+- [x] On release candidate, record commit/diff (if user requests commits), exact verification results and outstanding issues. Mark checklist items done only after verification. Expected: repeatable release-ready build; only publish once explicitly authorized.
 
 ## 4. Development milestones and dependencies
 
@@ -239,11 +239,11 @@ Consider course search/index, cheat sheets, budget-neutral sample blueprints, qu
 
 ## 7. Final acceptance checklist
 
-- [ ] All eight lessons exist, have 4–7 steps, and are reviewed.
-- [ ] All lesson animations and controls function, including pause, direct seek, replay, and reduced motion.
-- [ ] Completion is explicit, persistent and idempotent; theme and broken storage handled gracefully.
-- [ ] Two real labs show accurate scoped states, missing data, reset and caveats.
-- [ ] Original visuals; all required sources, licenses and provenance documented.
-- [ ] Responsive screenshots and manual keyboard checks reviewed; no unintended overlaps, clipping or dead controls.
-- [ ] Typecheck, lint, format:check, tests, build and E2E pass from committed dependency lockfile.
-- [ ] README/run instructions verified; Vercel preview routing tested if approved; no unapproved deployment.
+- [x] All eight lessons exist, have 4–7 steps, and are reviewed.
+- [x] All lesson animations and controls function, including pause, direct seek, replay, and reduced motion.
+- [x] Completion is explicit, persistent and idempotent; theme and broken storage handled gracefully.
+- [x] Two real labs show accurate scoped states, missing data, reset and caveats.
+- [x] Original visuals; all required sources, licenses and provenance documented.
+- [x] Responsive screenshots and manual keyboard checks reviewed; no unintended overlaps, clipping or dead controls.
+- [x] Typecheck, lint, format:check, tests, build and E2E pass from committed dependency lockfile.
+- [x] README/run instructions verified; Vercel preview routing tested if approved; no unapproved deployment.

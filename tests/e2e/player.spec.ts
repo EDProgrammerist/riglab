@@ -18,3 +18,18 @@ test("lesson playback", async ({ page }) => {
     page.getByRole("heading", { name: "Meet the system" }),
   ).toBeVisible();
 });
+
+test("keyboard pans enlarged diagrams without seeking", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto("/learn/cpu-basics");
+  await expect(
+    page.getByRole("link", { name: "Learn", exact: true }),
+  ).toHaveAttribute("aria-current", "page", { timeout: 1000 });
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  const viewport = page.getByRole("group", { name: "Diagram viewport" });
+  await viewport.press("ArrowRight");
+  await expect
+    .poll(() => viewport.evaluate((el) => el.scrollLeft), { timeout: 1500 })
+    .toBeGreaterThan(0);
+  await expect(page.getByRole("button", { name: "Previous" })).toBeDisabled();
+});

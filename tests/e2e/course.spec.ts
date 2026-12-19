@@ -1,0 +1,83 @@
+import { test, expect } from "@playwright/test";
+import { lessons } from "../../src/content";
+test("direct load, full playback, explicit completion and next lesson", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/learn/pc-anatomy");
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  for (const step of lessons[0].steps.slice(0, -1))
+    await page.clock.fastForward(step.durationMs);
+  await expect(
+    page.getByRole("button", { name: "Play", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Progress 0/8" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Mark complete" }).click();
+  await page.getByRole("link", { name: /Next lesson/ }).press("Enter");
+  await expect(page).toHaveURL(/cpu-basics$/);
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Progress 1/8" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Trace an instruction" }).click();
+  await page.getByRole("link", { name: /Next lesson/ }).click();
+  await expect(page).toHaveURL(/gpu-frame$/);
+});
+test("unknown paths return to the course", async ({ page }) => {
+  for (const path of ["/learn/no-such-lesson", "/unknown"]) {
+    await page.goto(path);
+    await page.getByRole("link", { name: "Return to course" }).click();
+    await expect(page).toHaveURL(/pc-anatomy$/);
+  }
+});
+test("missing assets stay 404", async ({ request }) => {
+  for (const path of ["/assets/missing.js", "/fonts/missing.woff2"]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(404);
+    expect(response.headers()["content-type"] ?? "").not.toContain("text/html");
+  }
+});
+test("a failed diagram download offers reload", async ({ page }) => {
+  await page.route("**/CpuBasicsScene-*.js", (route) => route.abort());
+  await page.goto("/learn/cpu-basics");
+  await expect(page.getByRole("button", { name: "Reload page" })).toBeVisible();
+  await page.unrouteAll();
+  await page.getByRole("button", { name: "Reload page" }).click();
+  await expect(
+    page.getByRole("img", { name: "The CPU package" }),
+  ).toBeVisible();
+});
+for (const width of [360, 768, 1024, 1440]) {
+  test("all lessons fit at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 840 });
+    await page.emulateMedia({
+      reducedMotion: "reduce",
+      colorScheme: width === 360 || width === 1024 ? "dark" : "light",
+    });
+    for (const lesson of lessons) {
+      await page.goto("/learn/" + lesson.id);
+      await expect(page.getByRole("img")).toBeVisible();
+      for (const step of lesson.steps) {
+        await page
+          .getByRole("button", { name: step.title, exact: true })
+          .click();
+        await expect(page.getByRole("img", { name: step.title })).toBeVisible();
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+}
+
+test("navigation recovers from a failed diagram download", async ({ page }) => {
+  await page.route("**/CpuBasicsScene-*.js", (route) => route.abort());
+  await page.goto("/learn/cpu-basics");
+  await expect(page.getByRole("button", { name: "Reload page" })).toBeVisible();
+  await page.getByRole("link", { name: "Labs", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Hardware labs" }),
+  ).toBeVisible({ timeout: 1500 });
+});

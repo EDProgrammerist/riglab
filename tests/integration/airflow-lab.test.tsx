@@ -12,7 +12,7 @@ test("keyboard toggle removes arrows and reset restores all", async () => {
   );
   await screen.findByText(/Conceptual airflow only/);
   for (const name of ["Front intake", "Top exhaust", "Rear exhaust"]) {
-    const button = screen.getByRole("button", { name });
+    const button = screen.getByRole("button", { name: name + " On" });
     expect(button).toHaveAttribute("aria-pressed", "true");
     button.focus();
     await user.keyboard(" ");

@@ -33,7 +33,9 @@ export function usePlayback(lesson: Lesson) {
       e.altKey ||
       e.metaKey ||
       !(e.target instanceof HTMLElement) ||
-      e.target.closest("input,textarea,select,dialog,[contenteditable]")
+      e.target.closest(
+        "input,textarea,select,dialog,[contenteditable],[data-zoom=true]",
+      )
     )
       return;
     switch (e.key.toLowerCase()) {

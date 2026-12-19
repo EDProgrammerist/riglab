@@ -39,15 +39,13 @@ export default function AirflowLab() {
       {fans.map(({ key, name }) => (
         <Button
           key={key}
-          aria-label={name}
           aria-pressed={state[key]}
           onClick={() =>
             setState((current) => ({ ...current, [key]: !current[key] }))
           }
           className="fan-toggle"
         >
-          {name}
-          <span>{state[key] ? "On" : "Off"}</span>
+          {name} <span>{state[key] ? "On" : "Off"}</span>
         </Button>
       ))}
       <p>Blue arrows show intake. Amber arrows show exhaust.</p>
