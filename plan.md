@@ -132,11 +132,11 @@ Every task must end in a coherent testable change. Use the paths and type contra
 **Consumes:** SceneProps, named variant keys, steps and design tokens.  
 **Produces:** SceneStage uses original SVG with variant-specific component/flow layers; typed registry resolves component by scene key; explicit error fallback.
 
-- [ ] Write tests for scene registry resolving pc-anatomy and recognized variant, unsupported key/variant showing readable fallback, SVG accessible title/description matching current step, and scene text updating on manual navigation.
-- [ ] Implement stable 960×600 SVG stage with the 36-unit safe margin, original board/CPU/GPU/RAM/PSU/storage/cooling illustrations, callouts, part labels and optional legend. Keep interactive controls outside SVG.
-- [ ] Implement all six anatomy variants from curriculum. Verify each shows the described hardware or relationship; do not merely switch an unrelated highlight. Use Motion sparingly; honor reduced motion and stage fit. Pause decorative looping effects while hidden or paused.
-- [ ] Verify technical claims with primary sources and record URLs, review dates and claim support. Record artwork/font provenance. Adjust any inaccurate diagram before marking the lesson release-ready.
-- [ ] Run tests. Inspect every anatomy step at 360/768/1024/1440px and both themes; ensure text equivalents and readable labels; fix collisions, overflow, or unclear focus states. Expected: one fully polished end-to-end lesson.
+- [x] Write tests for scene registry resolving pc-anatomy and recognized variant, unsupported key/variant showing readable fallback, SVG accessible title/description matching current step, and scene text updating on manual navigation.
+- [x] Implement stable 960×600 SVG stage with the 36-unit safe margin, original board/CPU/GPU/RAM/PSU/storage/cooling illustrations, callouts, part labels and optional legend. Keep interactive controls outside SVG.
+- [x] Implement all six anatomy variants from curriculum. Verify each shows the described hardware or relationship; do not merely switch an unrelated highlight. Use Motion sparingly; honor reduced motion and stage fit. Pause decorative looping effects while hidden or paused.
+- [x] Verify technical claims with primary sources and record URLs, review dates and claim support. Record artwork/font provenance. Adjust any inaccurate diagram before marking the lesson release-ready.
+- [x] Run tests. Inspect every anatomy step at 360/768/1024/1440px and both themes; ensure text equivalents and readable labels; fix collisions, overflow, or unclear focus states. Expected: one fully polished end-to-end lesson.
 
 ### Task 6 — Complete the remaining seven lesson experiences
 

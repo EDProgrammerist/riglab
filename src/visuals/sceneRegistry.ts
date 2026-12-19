@@ -1,3 +1,6 @@
+import type { ComponentType } from "react";
+import type { SceneProps } from "./types";
+import PcAnatomyScene from "./scenes/PcAnatomyScene";
 import type { SceneKey } from "../content/types";
 export const supportedVariants: Readonly<Record<SceneKey, readonly string[]>> =
   {
@@ -52,3 +55,12 @@ export const supportedVariants: Readonly<Record<SceneKey, readonly string[]>> =
       "review",
     ],
   };
+
+const scenes: Partial<Record<SceneKey, ComponentType<SceneProps>>> = {
+  "pc-anatomy": PcAnatomyScene,
+};
+export function resolveScene(key: string, variant: string) {
+  if (!Object.hasOwn(scenes, key)) return;
+  const scene = key as SceneKey;
+  return supportedVariants[scene].includes(variant) ? scenes[scene] : undefined;
+}

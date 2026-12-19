@@ -1,3 +1,4 @@
+import { SceneStage } from "../../visuals/SceneStage";
 import { CompletionAction } from "../course/CompletionAction";
 import { useReducedMotion } from "motion/react";
 import type { Lesson } from "../../content/types";
@@ -22,9 +23,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             Step {state.index + 1} / {lesson.steps.length}
           </span>
         </div>
-        <div className="stage" data-motion={reducedMotion ? "reduced" : "full"}>
-          {step.diagramDescription}
-        </div>
+        <SceneStage step={step} reducedMotion={reducedMotion} />
         <PlayerControls
           steps={lesson.steps}
           state={state}

@@ -370,3 +370,98 @@ progress {
     margin-left: auto;
   }
 }
+
+:root {
+  --cpu: #efb455;
+  --board: #8ec6aa;
+  --gpu: #ac98e5;
+  --ram: #76acf0;
+  --drive: #95afcf;
+  --steel: #a6b8c4;
+  --bay: #d7e0e5;
+  --cool: #69d3df;
+  --outline: #203447;
+}
+:root[data-theme="dark"] {
+  --cpu: #ffd283;
+  --board: #73ad94;
+  --gpu: #b4a2f7;
+  --ram: #90c0ff;
+  --drive: #9cbad8;
+  --steel: #869fb1;
+  --bay: #47606f;
+  --cool: #83e4ef;
+  --outline: #101c2c;
+}
+.stage {
+  padding: 0;
+  overflow: auto;
+  background-color: var(--surface-canvas);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 35%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 35%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+}
+.stage svg {
+  width: 100%;
+  max-height: clamp(360px, 52vh, 620px);
+  margin: auto;
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.stage[data-zoom="true"] svg {
+  width: 145%;
+  min-width: 720px;
+  max-height: none;
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  font: 12px var(--mono);
+  color: var(--ink-muted);
+  background: var(--surface-canvas);
+}
+.caption button {
+  background: none;
+  border: none;
+  color: var(--accent);
+}
+.diagram-text {
+  display: none;
+}
+@media (max-width: 767px) {
+  .diagram-text {
+    display: block;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+progress {
+  height: 6px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--border);
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.stage svg {
+  display: block;
+}
+.stage:focus-visible {
+  outline-offset: -4px;
+}

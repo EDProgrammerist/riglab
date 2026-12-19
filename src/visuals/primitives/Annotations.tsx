@@ -1,0 +1,100 @@
+import { motion } from "motion/react";
+import { useId } from "react";
+export function Callout({
+  x,
+  y,
+  label,
+  right,
+  level,
+}: {
+  x: number;
+  y: number;
+  label: string;
+  right: boolean;
+  level: number;
+}) {
+  const edge = right ? 750 : 212;
+  return (
+    <g stroke="var(--ink)" strokeWidth="2">
+      <path
+        fill="none"
+        d={`M${x} ${y} L${edge} ${level}h${right ? 18 : -18}`}
+      />
+      <circle cx={x} cy={y} r="5" fill="var(--surface-panel)" />
+      <text
+        x={right ? 778 : 184}
+        y={level + 7}
+        textAnchor={right ? "start" : "end"}
+        fill="var(--ink)"
+        stroke="none"
+        fontSize="21"
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+export function Flow({
+  path,
+  color,
+  reducedMotion,
+}: {
+  path: string;
+  color: string;
+  reducedMotion: boolean;
+}) {
+  const id = useId();
+  return (
+    <g>
+      <defs>
+        <marker
+          id={id}
+          viewBox="0 0 12 12"
+          refX="10"
+          refY="6"
+          markerWidth="4"
+          markerHeight="4"
+          orient="auto"
+        >
+          <path d="M0 0L12 6 0 12Z" fill={color} />
+        </marker>
+      </defs>
+      <motion.path
+        fill="none"
+        stroke={color}
+        strokeWidth="6"
+        strokeDasharray="12 7"
+        d={path}
+        markerEnd={`url(#${id})`}
+        initial={reducedMotion ? false : { strokeDashoffset: 76, opacity: 0 }}
+        animate={{ strokeDashoffset: 0, opacity: 1 }}
+        transition={{ duration: 0.65 }}
+      />
+    </g>
+  );
+}
+export function Focus({
+  x,
+  y,
+  w,
+  h,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}) {
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={w}
+      height={h}
+      rx="8"
+      fill="none"
+      stroke="var(--ink)"
+      strokeDasharray="7 4"
+      strokeWidth="3"
+    />
+  );
+}

@@ -10,6 +10,18 @@ export const anatomy: Lesson = {
   ],
   sources: [
     {
+      title: "Intel · Power supplies",
+      supports: "Conversion, power connectors and capacity",
+      url: "https://www.intel.com/content/www/us/en/gaming/resources/power-supply.html",
+      reviewedOn: "2026-12-19",
+    },
+    {
+      title: "Microsoft · Direct3D pipeline",
+      supports: "Vertex processing, rasterization and pixel shading",
+      url: "https://learn.microsoft.com/en-us/windows/win32/direct3d11/overviews-direct3d-11-graphics-pipeline",
+      reviewedOn: "2026-12-19",
+    },
+    {
       title: "Intel · Building a gaming PC",
       supports: "Component roles, mounting, assembly order and connections",
       url: "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
