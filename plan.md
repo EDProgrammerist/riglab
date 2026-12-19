@@ -107,11 +107,11 @@ Every task must end in a coherent testable change. Use the paths and type contra
 **Consumes:** Lesson/step contracts and route IDs.  
 **Produces:** `reducePlayer(state, action, stepCount): PlayerState`; `usePlayback(lesson)`; controls, current-step text, named steps rail, stable scene slot.
 
-- [ ] Write reducer tests for initial paused state; NEXT from 0 → 1; PREVIOUS at 0 → 0; GOTO(-1) → 0 and GOTO(99) → last; GOTO(NaN) and fractional index ignored; manual navigation pauses; REPLAY/RESET → index 0 and paused; PLAY at final stays paused; TICK while paused does not change state; TICK reaching last stops; zero count returns safe initial state.
-- [ ] Implement pure reducer matching the exact state/action types in tech-stack.md, passing the tests.
-- [ ] Write fake-timer integration tests: `play_advances_once_per_duration`; `pause_or_seek_cancels_old_timer`; `hidden_document_pauses`; `route_change_cleans_timer_and_resets`; `last_step_stops_without_marking_complete`; `unmount_cleans_timer`. Implement effect-managed scheduling and listener cleanup.
-- [ ] Build accessible playback region and notebook. Current explanation, labels and stage props are derived from selected step. Use named step buttons with aria-current, native controls, disabled Previous/Next where appropriate, and scope keyboard shortcuts as design specifies. Use reduced-motion preference; no autoplay on entry.
-- [ ] Add user-event tests for keyboard, direct step click, Play/Pause, Replay, controls at both ends and no shortcut hijack in input. Run unit/integration tests; verify in browser with representative lesson. Expected: all pass, no stuck timer or stale descriptions.
+- [x] Write reducer tests for initial paused state; NEXT from 0 → 1; PREVIOUS at 0 → 0; GOTO(-1) → 0 and GOTO(99) → last; GOTO(NaN) and fractional index ignored; manual navigation pauses; REPLAY/RESET → index 0 and paused; PLAY at final stays paused; TICK while paused does not change state; TICK reaching last stops; zero count returns safe initial state.
+- [x] Implement pure reducer matching the exact state/action types in tech-stack.md, passing the tests.
+- [x] Write fake-timer integration tests: `play_advances_once_per_duration`; `pause_or_seek_cancels_old_timer`; `hidden_document_pauses`; `route_change_cleans_timer_and_resets`; `last_step_stops_without_marking_complete`; `unmount_cleans_timer`. Implement effect-managed scheduling and listener cleanup.
+- [x] Build accessible playback region and notebook. Current explanation, labels and stage props are derived from selected step. Use named step buttons with aria-current, native controls, disabled Previous/Next where appropriate, and scope keyboard shortcuts as design specifies. Use reduced-motion preference; no autoplay on entry.
+- [x] Add user-event tests for keyboard, direct step click, Play/Pause, Replay, controls at both ends and no shortcut hijack in input. Run unit/integration tests; verify in browser with representative lesson. Expected: all pass, no stuck timer or stale descriptions.
 
 ### Task 4 — Local progress and themes
 

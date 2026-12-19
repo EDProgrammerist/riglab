@@ -1,3 +1,4 @@
+import { LessonPlayer } from "../player/LessonPlayer";
 import { CourseRail } from "../../components/navigation/CourseRail";
 import { chapters } from "../../content/chapters";
 import type { Lesson } from "../../content/types";
@@ -11,14 +12,7 @@ export function LearnPage({ lesson }: { lesson: Lesson }) {
         </div>
         <h1 className="my-2">{lesson.title}</h1>
         <p className="muted mb-6">{lesson.summary}</p>
-        <ol className="outline-list">
-          {lesson.steps.map((step) => (
-            <li key={step.id}>
-              <h2>{step.title}</h2>
-              <p>{step.explanation}</p>
-            </li>
-          ))}
-        </ol>
+        <LessonPlayer key={lesson.id} lesson={lesson} />
       </article>
     </div>
   );
