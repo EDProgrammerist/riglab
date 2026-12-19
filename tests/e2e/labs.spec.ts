@@ -27,3 +27,19 @@ for (const width of [360, 1440]) {
     ).toBeLessThanOrEqual(width);
   });
 }
+
+test("airflow keyboard controls with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/labs");
+  await page.getByRole("link", { name: /Case airflow/ }).click();
+  for (const name of ["Front intake", "Top exhaust", "Rear exhaust"]) {
+    const button = page.getByRole("button", { name });
+    await button.press("Space");
+    await expect(button).toHaveAttribute("aria-pressed", "false");
+  }
+  await expect(
+    page.getByRole("img", { name: "No fan paths enabled" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page.getByRole("button", { pressed: true })).toHaveCount(3);
+});

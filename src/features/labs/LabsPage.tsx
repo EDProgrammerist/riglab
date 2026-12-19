@@ -8,6 +8,13 @@ export default function LabsPage() {
         <h2>Component compatibility →</h2>
         <p>Compare CPU sockets and memory families with fictional parts.</p>
       </Link>
+      <Link className="lab-link" to="/labs/airflow">
+        <h2>Case airflow →</h2>
+        <p>
+          Trace air through a case by switching intake and exhaust fans on or
+          off.
+        </p>
+      </Link>
     </section>
   );
 }

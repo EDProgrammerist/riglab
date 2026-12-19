@@ -533,3 +533,14 @@ progress::-webkit-progress-value {
   display: grid;
   align-items: center;
 }
+
+.fan-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fan-toggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}

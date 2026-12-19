@@ -171,10 +171,10 @@ Every task must end in a coherent testable change. Use the paths and type contra
 **Consumes:** `FanState`, visual case primitives; design disclaimer.  
 **Produces:** `getActiveFlows(state): readonly FlowId[]`, `/labs/airflow`.
 
-- [ ] Write unit tests: all true gives ordered front-intake/top-exhaust/rear-exhaust; all false gives empty; each single enabled fan produces exactly its own flow ID.
-- [ ] Implement pure model and default state all enabled. Add accessible toggle UI, reset, direction arrows, labeled states and static notice “Conceptual airflow only — not a thermal or fluid simulation.”
-- [ ] Test toggling and reset by user-event, absence of disabled-flow arrows, keyboard controls, visible legend, and reduced-motion mode. Verify no actual temperature/FPS metrics are shown.
-- [ ] Run tests and responsive/visual review in browser. Expected: two usable labs from the Labs index, both fully functional without network services.
+- [x] Write unit tests: all true gives ordered front-intake/top-exhaust/rear-exhaust; all false gives empty; each single enabled fan produces exactly its own flow ID.
+- [x] Implement pure model and default state all enabled. Add accessible toggle UI, reset, direction arrows, labeled states and static notice “Conceptual airflow only — not a thermal or fluid simulation.”
+- [x] Test toggling and reset by user-event, absence of disabled-flow arrows, keyboard controls, visible legend, and reduced-motion mode. Verify no actual temperature/FPS metrics are shown.
+- [x] Run tests and responsive/visual review in browser. Expected: two usable labs from the Labs index, both fully functional without network services.
 
 ### Task 9 — Release hardening, QA and deployment readiness
 

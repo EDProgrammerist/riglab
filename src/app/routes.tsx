@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes, useParams } from "react-router";
 import { getLesson } from "../content";
 import { LearnPage } from "../features/course/LearnPage";
 const LabsPage = lazy(() => import("../features/labs/LabsPage"));
+const AirflowLab = lazy(() => import("../features/labs/airflow/AirflowLab"));
 const CompatibilityLab = lazy(
   () => import("../features/labs/compatibility/CompatibilityLab"),
 );
@@ -30,6 +31,7 @@ export function AppRoutes() {
         <Route path="*" element={<NotFound />} />
         <Route path="/labs" element={<LabsPage />} />
         <Route path="/labs/compatibility" element={<CompatibilityLab />} />
+        <Route path="/labs/airflow" element={<AirflowLab />} />
       </Routes>
     </Suspense>
   );
