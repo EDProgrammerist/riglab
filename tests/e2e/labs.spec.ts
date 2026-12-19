@@ -43,3 +43,19 @@ test("airflow keyboard controls with reduced motion", async ({ page }) => {
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(page.getByRole("button", { pressed: true })).toHaveCount(3);
 });
+
+test("lab diagram leads on phones and sits beside controls on laptops", async ({
+  page,
+}) => {
+  await page.goto("/labs/airflow");
+  for (const width of [360, 1024]) {
+    await page.setViewportSize({ width, height: 850 });
+    const art = await page.getByRole("img").boundingBox();
+    const toggle = await page
+      .getByRole("button", { name: /Front intake/ })
+      .boundingBox();
+    if (!art || !toggle) throw Error("Lab content missing");
+    if (width < 900) expect(art.y + art.height).toBeLessThan(toggle.y);
+    else expect(art.x + art.width).toBeLessThan(toggle.x);
+  }
+});

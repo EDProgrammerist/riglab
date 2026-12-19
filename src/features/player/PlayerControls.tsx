@@ -1,54 +1,89 @@
 import type { Dispatch } from "react";
 import type { LessonStep } from "../../content/types";
-import { Button } from "../../components/ui/Button";
+import { Icon } from "../../components/ui/Icon";
 import type { PlayerAction, PlayerState } from "./playerReducer";
-export function PlayerControls({
-  steps,
-  state: { index, playing },
-  dispatch,
-}: {
+type Controls = {
   steps: readonly LessonStep[];
   state: PlayerState;
   dispatch: Dispatch<PlayerAction>;
-}) {
-  const last = index === steps.length - 1;
+};
+export function Transport({
+  steps,
+  state: { index, playing },
+  dispatch,
+}: Controls) {
   return (
-    <>
-      <div className="transport">
-        <Button
-          disabled={!index}
-          onClick={() => dispatch({ type: "PREVIOUS" })}
-        >
-          Previous
-        </Button>
-        <Button
-          className="primary"
-          disabled={last}
-          onClick={() => dispatch({ type: playing ? "PAUSE" : "PLAY" })}
-        >
-          <span aria-hidden="true">{playing ? "Ⅱ" : "▶"} </span>
-          {playing ? "Pause" : "Play"}
-        </Button>
-        <Button disabled={last} onClick={() => dispatch({ type: "NEXT" })}>
-          Next
-        </Button>
-        <Button onClick={() => dispatch({ type: "REPLAY" })}>Replay</Button>
-        <small className="muted">
-          ← → Step · Space Play / pause · R Replay
+    <div className="transport">
+      <button aria-label="Replay" onClick={() => dispatch({ type: "REPLAY" })}>
+        <Icon name="replay" />
+        <span>Replay</span>
+      </button>
+      <button
+        aria-label={playing ? "Pause" : "Play"}
+        disabled={index === steps.length - 1}
+        onClick={() => dispatch({ type: playing ? "PAUSE" : "PLAY" })}
+      >
+        <Icon name={playing ? "pause" : "play"} />
+        <span>{playing ? "Pause" : "Play"}</span>
+      </button>
+    </div>
+  );
+}
+export function Timeline({ steps, state: { index }, dispatch }: Controls) {
+  return (
+    <div className="timeline">
+      <div className="row">
+        <h2 className="kicker">In this lesson</h2>
+        <small>
+          Step {index + 1} of {steps.length}
         </small>
       </div>
       <div className="steps">
         {steps.map((step, i) => (
-          <Button
+          <button
             key={step.id}
+            aria-label={step.title}
+            title={step.title}
             aria-current={index === i ? "step" : undefined}
             onClick={() => dispatch({ type: "GOTO", index: i })}
           >
-            <span aria-hidden="true">{String(i + 1).padStart(2, "0")} </span>
-            {step.title}
-          </Button>
+            <b aria-hidden="true" data-number={i + 1} />
+            <span>{step.title}</span>
+          </button>
         ))}
       </div>
-    </>
+    </div>
+  );
+}
+export function PlayerControls({
+  steps,
+  state: { index },
+  dispatch,
+}: Controls) {
+  const next = steps[index + 1];
+  return (
+    <div className="navigation">
+      <div className="actions">
+        <button
+          aria-label="Previous"
+          disabled={!index}
+          onClick={() => dispatch({ type: "PREVIOUS" })}
+        >
+          <span aria-hidden="true" className="back-arrow" /> Previous
+        </button>
+        <button
+          className="primary"
+          disabled={!next}
+          onClick={() => dispatch({ type: "NEXT" })}
+        >
+          Next{next && <span> · {next.title}</span>}{" "}
+          <b aria-hidden="true" className="forward-arrow" />
+        </button>
+      </div>
+      <small>
+        <kbd>←</kbd> <kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>Space</kbd>{" "}
+        play
+      </small>
+    </div>
   );
 }

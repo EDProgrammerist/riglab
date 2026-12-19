@@ -1,3 +1,4 @@
+import { Icon } from "../components/ui/Icon";
 import { useRef, useState, useLayoutEffect } from "react";
 import { useProgress } from "../stores/progressStore";
 import { lessons } from "../content";
@@ -10,7 +11,7 @@ function Progress() {
   return (
     <>
       <Button onClick={() => dialog.current?.showModal()}>
-        Progress {count}/{lessons.length}
+        <span>Progress</span> {count}/{lessons.length}
       </Button>
       <dialog
         aria-label="Course progress"
@@ -62,19 +63,22 @@ export function Preferences() {
   return (
     <div className="preferences">
       <Progress />
-      <select
-        aria-label="Theme"
-        value={theme}
-        onChange={(e) => {
-          const value = e.target.value;
-          if (value === "dark" || value === "light" || value === "system")
-            setTheme(value);
-        }}
-      >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
+      <div className="theme">
+        <Icon name="moon" />
+        <select
+          aria-label="Theme"
+          value={theme}
+          onChange={(e) => {
+            const value = e.target.value;
+            if (value === "dark" || value === "light" || value === "system")
+              setTheme(value);
+          }}
+        >
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
     </div>
   );
 }

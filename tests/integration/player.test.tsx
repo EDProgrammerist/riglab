@@ -41,7 +41,7 @@ test("pause_or_seek_cancels_old_timer", () => {
   expect(button("Previous")).toBeDisabled();
   fireEvent.click(button("Play"));
   fireEvent.click(button("Share the work"));
-  fireEvent.click(button("Next"));
+  fireEvent.click(screen.getByRole("button", { name: /^Next/ }));
   advance(60000);
   expect(button("Keep data close")).toHaveAttribute("aria-current", "step");
 });

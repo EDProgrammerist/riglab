@@ -22,9 +22,11 @@ test("lesson playback", async ({ page }) => {
 test("keyboard pans enlarged diagrams without seeking", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 820 });
   await page.goto("/learn/cpu-basics");
+  await page.getByRole("button", { name: "Curriculum" }).click();
   await expect(
     page.getByRole("link", { name: "Learn", exact: true }),
   ).toHaveAttribute("aria-current", "page", { timeout: 1000 });
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Zoom in" }).click();
   const viewport = page.getByRole("group", { name: "Diagram viewport" });
   await viewport.press("ArrowRight");

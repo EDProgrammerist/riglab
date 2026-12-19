@@ -192,6 +192,10 @@ Every task must end in a coherent testable change. Use the paths and type contra
 - [x] Update README with install/run/test/build commands, route map, content authoring workflow, assumptions, limitations and deployment instructions. Prepare Vercel static deployment (build command `npm run build`, output `dist`); obtain user approval before actual repository connection or publishing.
 - [x] On release candidate, record commit/diff (if user requests commits), exact verification results and outstanding issues. Mark checklist items done only after verification. Expected: repeatable release-ready build; only publish once explicitly authorized.
 
+### Task 10 — Reference-inspired visual redesign
+
+- [x] Verify the three-column lesson layout, compact phone controls, local search, illustrated stage, timeline and shared lab styling with browser comparisons and the full suite.
+
 ## 4. Development milestones and dependencies
 
 These are planning estimates for one developer working part-time; not promises. Illustration complexity, fact verification, browser QA and feedback cycles can increase them.
@@ -223,7 +227,7 @@ Dependency order: foundation → content → playback → persistence → anatom
 | Assembly | Manufacturer-specific guided builds, verified cable identification |
 | Troubleshooting | Boot, memory detection, symptoms, diagnostics |
 
-Consider course search/index, cheat sheets, budget-neutral sample blueprints, quizzes, and additional challenges once enough reviewed content exists. A 30–40 lesson library, real parts catalog, real-world compatibility engine or Three.js assembly simulator require a separate spec and staged rollout. Source data and benchmark licensing must be addressed before any real parts features.
+Consider cheat sheets, budget-neutral sample blueprints, quizzes, and additional challenges once enough reviewed content exists. A 30–40 lesson library, real parts catalog, real-world compatibility engine or Three.js assembly simulator require a separate spec and staged rollout. Source data and benchmark licensing must be addressed before any real parts features.
 
 ## 6. Risks and mitigations
 

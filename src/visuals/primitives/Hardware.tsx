@@ -26,8 +26,8 @@ export function Slab({
     >
       <path d={`M0 0l${d} ${-d / 2}h${w}v${h}l${-d} ${d / 2}Z`} />
       <path
-        fill="#152b3c"
-        opacity=".32"
+        fill="#392e2b"
+        opacity=".18"
         d={`M${w} 0l${d} ${-d / 2}v${h}l${-d} ${d / 2}Z`}
       />
       <rect width={w} height={h} rx="4" />

@@ -17,7 +17,7 @@ Open the URL printed by Vite. For a production preview run `npm run build` follo
 
 - `/` and `/learn` lead to `/learn/pc-anatomy`. All eight `/learn/:lessonId` links support refresh. Use Curriculum on narrow screens.
 - `/labs` links to `/labs/compatibility` and `/labs/airflow`. Unknown app routes offer a return link.
-- Focus the player to use Left and Right, Space to play or pause, and R to replay. Buttons retain native Space behavior. Focus an enlarged diagram to pan with arrow keys.
+- Press Ctrl K or Command K to search lesson titles and concepts. Focus the player to use Left and Right, Space to play or pause, and R to replay. Buttons retain native Space behavior. Focus an enlarged diagram to pan with arrow keys.
 - Completion is manual on the last step. Progress and theme share `riglab:v1` in local storage. Reset clears completed lessons after confirmation. If storage is blocked, changes last for the session. Current steps and lab inputs are transient.
 
 ## Verify
@@ -44,9 +44,9 @@ Register supported variants and scene components in `src/visuals/sceneRegistry.t
 
 Diagrams simplify geometry and flow. The assembly overview cannot replace manufacturer instructions. Compatibility covers fictional socket and memory-family matches only. Airflow shows direction only. No real component guarantee, performance estimate or temperature prediction is provided.
 
-The initial lesson budget is 200 KiB gzipped JavaScript excluding fonts. For a cold Chromium context, collect JavaScript resource paths from the Performance API on `/learn/pc-anatomy` and sum Node zlib gzipSync lengths of those files in `dist`. The release check loaded only the entry and Rolldown runtime, about 127 KiB combined. Other scenes and lab pages load on demand.
+The initial lesson budget is 200 KiB gzipped JavaScript excluding fonts. For a cold Chromium context, collect JavaScript resource paths from the Performance API on `/learn/pc-anatomy` and sum Node zlib gzipSync lengths of those files in `dist`. The release check loaded only the entry and Rolldown runtime, about 129 KiB combined. Other scenes and lab pages load on demand.
 
-Targets are LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. One unthrottled localhost production preview in headless Chromium at 360 × 850 and 1440 × 850 reported LCP around 0.11 s and cumulative layout shifts below 0.002 through a single Next click. Observed click event durations were 16 and 24 ms respectively. These are lab observations. Field INP and real-user percentiles are unavailable.
+Targets are LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. One unthrottled localhost production preview in headless Chromium at 360 × 850 and 1440 × 850 reported LCP of 0.11–0.13 s and cumulative layout shifts below 0.002 through a single Next click. Observed click event durations were 16 and 24 ms respectively. These are lab observations. Field INP and real-user percentiles are unavailable.
 
 ## Deploy after approval
 

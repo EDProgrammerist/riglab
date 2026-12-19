@@ -1,65 +1,87 @@
-import { useProgress } from "../../stores/progressStore";
 import { useRef } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useLocation } from "react-router";
+import { useProgress } from "../../stores/progressStore";
 import { chapters } from "../../content/chapters";
 import { lessons } from "../../content";
-import { Button } from "../ui/Button";
-function Curriculum({ onSelect }: { onSelect?: () => void }) {
+import { Icon } from "../ui/Icon";
+export function CourseRail({ onSelect }: { onSelect?: () => void }) {
   const ids = useProgress((s) => s.data.completedLessonIds);
+  const { pathname } = useLocation();
   return (
     <nav aria-label="Course" className="rail">
-      <h2>Curriculum</h2>
-      {Object.entries(chapters).map(([id, name]) => (
-        <details key={id} open>
-          <summary className="kicker">{name}</summary>
-          {lessons
-            .filter((l) => l.chapter === id)
-            .map((l) => (
+      <h2>
+        <Icon name="folder" />
+        Course<small>{lessons.length} lessons</small>
+      </h2>
+      {Object.entries(chapters).map(([id, name], i) => {
+        const group = lessons.filter((l) => l.chapter === id);
+        return (
+          <details
+            key={id}
+            open={group.some((l) => pathname === "/learn/" + l.id)}
+          >
+            <summary>
+              <Icon name="folder" />0{i + 1}. {name}
+              <small>
+                {group.filter((l) => ids.includes(l.id)).length}/{group.length}
+              </small>
+            </summary>
+            {group.map((l) => (
               <NavLink
-                data-done={ids.includes(l.id)}
-                aria-description={ids.includes(l.id) ? "Completed" : undefined}
                 key={l.id}
                 to={"/learn/" + l.id}
                 onClick={onSelect}
+                aria-description={ids.includes(l.id) ? "Completed" : undefined}
               >
+                {ids.includes(l.id) ? (
+                  <span aria-hidden="true">✓</span>
+                ) : (
+                  <Icon name="file" />
+                )}
                 {l.title}
               </NavLink>
             ))}
-        </details>
-      ))}
-      <p className="muted mt-4">
-        {ids.length} of {lessons.length} lessons complete
-      </p>
-      <progress
-        aria-label="Lessons completed"
-        value={ids.length}
-        max={lessons.length}
-      />
+          </details>
+        );
+      })}
+      <div className="rail-progress">
+        <span>Progress</span>
+        <progress
+          aria-label="Lessons completed"
+          value={ids.length}
+          max={lessons.length}
+        />
+        {ids.length} / {lessons.length}
+      </div>
     </nav>
   );
 }
-export function CourseRail() {
+export function CourseDrawer() {
   const drawer = useRef<HTMLDialogElement>(null);
   function close() {
     drawer.current?.close();
   }
   return (
-    <>
-      <aside className="desktop">
-        <Curriculum />
-      </aside>
-      <div className="compact">
-        <Button
-          aria-haspopup="dialog"
-          onClick={() => drawer.current?.showModal()}
-        >
-          Curriculum
-        </Button>
-        <dialog aria-label="Curriculum" ref={drawer}>
-          <Button onClick={close}>Close</Button>
-          <Curriculum onSelect={close} />
-        </dialog>
-      </div>
-    </>
+    <div className="compact">
+      <button
+        aria-label="Curriculum"
+        aria-haspopup="dialog"
+        onClick={() => drawer.current?.showModal()}
+      >
+        <Icon name="menu" />
+      </button>
+      <dialog aria-label="Curriculum" ref={drawer}>
+        <div className="flex justify-between items-center">
+          <NavLink to="/learn" onClick={close}>
+            Learn
+          </NavLink>
+          <NavLink to="/labs" onClick={close}>
+            Labs
+          </NavLink>
+          <button onClick={close}>Close</button>
+        </div>
+        <CourseRail onSelect={close} />
+      </dialog>
+    </div>
   );
 }

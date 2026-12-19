@@ -7,7 +7,7 @@
 
 ## 1. Product direction
 
-RigLab should feel like an interactive engineering handbook: clear diagrams, carefully paced explanations, and a workspace that invites experimentation. Use the reference's focus on animated technical education and guided playback as inspiration. Do not reproduce its exact styling, assets, layout, copy, icons, illustrations, or branding. RigLab's visual identity is a **cool technical notebook** with a distinctive part-label system, blueprint-like illustrations, and a lesson notebook beneath the diagram.
+Follow the compact reference layout with warm paper, raised controls, an isometric grid and a connected timeline. Keep RigLab branding, code, copy and illustrations original.
 
 This is not a storefront, benchmark database, RGB gaming landing page, or expensive 3D game. There is no account, checkout, parts pricing, or real-time hardware recommendation in v1.
 
@@ -39,7 +39,7 @@ This is not a storefront, benchmark database, RGB gaming landing page, or expens
 | `/labs/airflow` | Conceptual case airflow playground |
 | `*` | Useful not-found view with return-to-course link |
 
-Header: **RigLab** wordmark, Learn, Labs, progress shortcut, theme control. Only show navigation that works. The curriculum is divided into Foundations, Components, and Build & Cooling. Future sections are documented in the plan but omitted from the live navigation until usable. A single clearly labeled search can be added after v1 when the lesson library grows.
+Header: **RigLab** wordmark, Learn, Labs, progress shortcut, theme control. Only show navigation that works. The curriculum is divided into Foundations, Components, and Build & Cooling. Future sections are documented in the plan but omitted from the live navigation until usable. Search local lesson titles and concepts from the header.
 
 ## 3. Visual identity
 
@@ -49,28 +49,11 @@ Header: **RigLab** wordmark, Learn, Labs, progress shortcut, theme control. Only
 
 ### Color tokens
 
-Use CSS custom properties with semantic names. These are starting colors; verify actual text, focus, icon, and status contrast at implementation time, and adjust where needed.
-
-| Token | Light | Dark |
-| --- | --- | --- |
-| `--surface-page` | `#EEF2F3` | `#10181E` |
-| `--surface-panel` | `#FDFEFD` | `#18252D` |
-| `--surface-canvas` | `#F4F7F6` | `#14212A` |
-| `--surface-subtle` | `#E5ECEB` | `#22323C` |
-| `--ink` | `#172B32` | `#E5EEF0` |
-| `--ink-muted` | `#51646B` | `#A5B8BF` |
-| `--border` | `#C5D1D2` | `#3A505C` |
-| `--accent` | `#176D68` | `#73D5C5` |
-| `--accent-soft` | `#D9EFEB` | `#253D3F` |
-| `--warning` | `#8A5812` | `#F1C16D` |
-| `--danger` | `#A93535` | `#FF9A96` |
-| `--focus` | `#265DD2` | `#93BCFF` |
-
-Component illustration colors identify part families rather than errors: CPU ochre, GPU violet, RAM blue, motherboard sage, storage slate-blue, PSU graphite, cooling cyan. Tune corresponding dark variants separately. Every part also has a label, recognizable silhouette, and/or pattern. Never rely on hue alone.
+Use semantic CSS variables in src/styles/globals.css. Warm ivory paper, ink outlines, pastel green selection, lavender notes and peach accents have dark equivalents. Component illustration colors identify part families rather than errors: CPU ochre, GPU violet, RAM blue, motherboard sage, storage slate-blue, PSU graphite, cooling cyan. Tune corresponding dark variants separately. Every part also has a label, recognizable silhouette, and/or pattern. Never rely on hue alone.
 
 ### Type, spacing and surfaces
 
-- Use IBM Plex Sans (or a licensed, self-hosted equivalent) for readable UI and long-form explanation; IBM Plex Mono for diagram callouts, command-like labels, and numeric values. Include local system fallbacks and license notices. Do not depend on live font fetches.
+- Use self-hosted IBM Plex Mono for the interface and diagrams with its license notice. Do not depend on live font fetches.
 - Body: 15–16px, line height 1.55–1.65. Diagram labels: at least 12px at intended desktop rendering; on small screens provide an accessible legend and a zoomable/scrollable stage when necessary. Heading 28–32px, subhead 18–20px, compact navigation 14px.
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48px; corners 8px controls, 12px panels, 16px stage. Fine 1px structural borders, minimal shadow; avoid card stacks, excess badges, gradients, glass effects, and decorative filler.
 - Interactive controls have clear default, hover, active, focus, and disabled states. Focus indicators are at least 2px and never hidden.
@@ -80,30 +63,7 @@ Component illustration colors identify part families rather than errors: CPU och
 
 ### Desktop (1200px and up)
 
-A three-zone reading flow rather than a copy of the reference's exact three-column UI:
-
-- **Left course rail:** approximately 248px, with collapsible curriculum groups, completed-state icon and progress summary. Keep the current lesson visible. Each lesson is a real link.
-- **Main workbench:** lesson breadcrumb, title and one-sentence purpose; large technical stage; transport bar directly attached to the bottom of the stage. Use subtle orthogonal grid/registration marks instead of copying the reference grid or diagram style.
-- **Lesson notebook:** under the stage, a two-column content band with current explanation on the left and compact takeaway / relevant labels / source link on the right. Keep the reading order diagram → explanation → takeaway → continue.
-
-```text
-┌──── RigLab ──────── Learn ───────── Labs ───── Progress ─ Theme ─┐
-│ Curriculum       │ Foundations › PC anatomy                     │
-│                  │ Inside a gaming PC                             │
-│ ○ Foundations    ├───────────────────────────────────────────────┤
-│ ● PC anatomy     │ Workbench                         Fit / help   │
-│ ○ CPU            │                                                │
-│ ○ Graphics       │   original vector PC + highlighted parts       │
-│                  │   callouts, cable or data paths, labels         │
-│ ○ Components     │                                                │
-│ ○ Build          ├── Previous ─ Play ─ Next ─ Replay ─ Step list ─┤
-│                  │ Lesson notebook             Key takeaway      │
-│ 0 of 8           │ Current step explanation    Component labels  │
-│                  │                            Sources / Continue │
-└──────────────────┴───────────────────────────────────────────────┘
-```
-
-The wireframe is a structural guide, not pixel-exact. The stage is the hero: leave negative space, ensure callouts do not cross each other, and avoid unnecessary floating panels.
+The left rail uses numbered chapter folders and a progress footer. The center panel holds the lesson heading, metadata, diagram, playback controls and connected timeline. The right column shows the current step, key idea, navigation and objectives. Keep all three visible at normal laptop heights. On phones the notes follow the timeline and step navigation stays within reach at the bottom. Use the same paper, shadows and control styling in labs.
 
 ### Tablet and phone
 

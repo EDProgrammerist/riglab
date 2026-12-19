@@ -89,67 +89,83 @@ export default function PcAnatomyScene({ variant, reducedMotion }: SceneProps) {
   const board = variant === "find-board";
   return (
     <>
-      <g transform={caseView}>
-        <Case />
-        <Board />
-        {board && <Focus x={25} y={19} w={330} h={263} />}
-        <g opacity={board ? 0.4 : 1}>
-          <g transform="translate(132 72)">
-            <Chip />
-          </g>
-          {[243, 272].map((x) => (
-            <g key={x} transform={`translate(${x} 44)`}>
-              <MemoryStick />
+      <g className="tower" transform="translate(66 28) scale(.86)">
+        <path
+          d="M194 425L355 351 778 454 606 555Z"
+          fill="var(--accent-soft)"
+          stroke="var(--board)"
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M226 414L364 354 748 450 616 531Z"
+          fill="var(--surface-panel)"
+          stroke="var(--outline)"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <g transform={caseView}>
+          <Case />
+          <Board />
+          {board && <Focus x={25} y={19} w={330} h={263} />}
+          <g opacity={board ? 0.4 : 1}>
+            <g transform="translate(132 72)">
+              <Chip />
             </g>
-          ))}
-          <g transform="translate(126 163)">
-            <Drive />
+            {[243, 272].map((x) => (
+              <g key={x} transform={`translate(${x} 44)`}>
+                <MemoryStick />
+              </g>
+            ))}
+            <g transform="translate(126 163)">
+              <Drive />
+            </g>
+            <g transform="translate(45 211)">
+              <GraphicsCard />
+            </g>
+            <g transform="translate(28 304)">
+              <Supply />
+            </g>
+            <Fan x={73} y={86} r={40} />
           </g>
-          <g transform="translate(45 211)">
-            <GraphicsCard />
-          </g>
-          <g transform="translate(28 304)">
-            <Supply />
-          </g>
-          <Fan x={73} y={86} r={40} />
+          {compute && (
+            <>
+              <Focus x={124} y={61} w={98} h={90} />
+              <Focus x={36} y={194} w={308} h={102} />
+            </>
+          )}
+          {data && (
+            <>
+              <Focus x={234} y={34} w={73} h={144} />
+              <Flow
+                path="M186 175 H114 V50 H250"
+                color="var(--ink)"
+                reducedMotion={reducedMotion}
+              />
+            </>
+          )}
+          {power && (
+            <>
+              <Focus x={20} y={293} w={188} h={82} />
+              <Focus x={25} y={40} w={96} h={94} />
+              <Flow
+                path="M118 332 H18 V172 H54"
+                color="var(--ink)"
+                reducedMotion={reducedMotion}
+              />
+            </>
+          )}
+          {intro && (
+            <motion.rect
+              width="390"
+              height="390"
+              fill="var(--steel)"
+              initial={{ opacity: reducedMotion ? 0 : 1 }}
+              animate={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+            />
+          )}
         </g>
-        {compute && (
-          <>
-            <Focus x={124} y={61} w={98} h={90} />
-            <Focus x={36} y={194} w={308} h={102} />
-          </>
-        )}
-        {data && (
-          <>
-            <Focus x={234} y={34} w={73} h={144} />
-            <Flow
-              path="M186 175 H114 V50 H250"
-              color="var(--ink)"
-              reducedMotion={reducedMotion}
-            />
-          </>
-        )}
-        {power && (
-          <>
-            <Focus x={20} y={293} w={188} h={82} />
-            <Focus x={25} y={40} w={96} h={94} />
-            <Flow
-              path="M118 332 H18 V172 H54"
-              color="var(--ink)"
-              reducedMotion={reducedMotion}
-            />
-          </>
-        )}
-        {intro && (
-          <motion.rect
-            width="390"
-            height="390"
-            fill="var(--steel)"
-            initial={{ opacity: reducedMotion ? 0 : 1 }}
-            animate={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
-          />
-        )}
       </g>
       {parts
         .filter(
@@ -159,7 +175,12 @@ export default function PcAnatomyScene({ variant, reducedMotion }: SceneProps) {
             (intro && ["GPU", "Board"].includes(p.label)),
         )
         .map((p) => (
-          <Callout key={p.label} {...p} />
+          <Callout
+            key={p.label}
+            {...p}
+            x={66 + p.x * 0.86}
+            y={28 + p.y * 0.86}
+          />
         ))}
     </>
   );

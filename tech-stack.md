@@ -1,6 +1,6 @@
 # RigLab — Technical Stack & Architecture
 
-**Status:** Proposed v1 technical baseline. No application code or dependencies are installed yet.
+**Status:** Proposed v1 technical baseline. Local course search uses the typed catalog.
 
 ## 1. Stack decisions
 
@@ -10,7 +10,7 @@
 | UI | React | Composable hardware illustrations and controls |
 | Tooling | Vite | Lean client-side build; no server rendering requirement for v1 |
 | Routing | React Router | Shareable lesson/lab URLs, browser navigation and not-found handling |
-| CSS | Tailwind CSS + semantic CSS custom properties | Layout utilities with centralized theme tokens |
+| CSS | Tailwind CSS + semantic CSS custom properties | Responsive three-column grid with shared paper and ink tokens |
 | Artwork | Original React SVG components | Lightweight, crisp, state-driven technical diagrams |
 | Motion | Motion for React | Simple transitions; not the playback state machine |
 | State | React reducers/local state; Zustand for persistent cross-route preferences | Keep rapidly changing scene state local; small durable progress store |

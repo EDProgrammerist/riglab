@@ -21,13 +21,24 @@ export function Callout({
         d={`M${x} ${y} L${edge} ${level}h${right ? 18 : -18}`}
       />
       <circle cx={x} cy={y} r="5" fill="var(--surface-panel)" />
+      <rect
+        x={right ? 767 : 62}
+        y={level - 24}
+        width="132"
+        height="48"
+        rx="24"
+        strokeWidth="3"
+        fill="var(--surface-panel)"
+        className="pin"
+      />
       <text
-        x={right ? 778 : 184}
+        x={right ? 833 : 128}
         y={level + 7}
-        textAnchor={right ? "start" : "end"}
+        textAnchor="middle"
         fill="var(--ink)"
         stroke="none"
-        fontSize="21"
+        fontSize="24"
+        fontWeight="700"
       >
         {label}
       </text>

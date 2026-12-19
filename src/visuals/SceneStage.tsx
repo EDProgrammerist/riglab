@@ -1,6 +1,7 @@
 import { Suspense, useId, useState } from "react";
 import type { LessonStep } from "../content/types";
 import { resolveScene } from "./sceneRegistry";
+import { Icon } from "../components/ui/Icon";
 import { Button } from "../components/ui/Button";
 export function SceneStage({
   step,
@@ -46,12 +47,18 @@ export function SceneStage({
         </Suspense>
       </div>
       <div className="caption">
-        <span>Simplified schematic</span>
-        <Button aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
-          {zoom ? "Fit diagram" : "Zoom in"}
+        <span>
+          <i />
+          Simplified schematic
+        </span>
+        <Button
+          aria-label={zoom ? "Fit diagram" : "Zoom in"}
+          aria-pressed={zoom}
+          onClick={() => setZoom(!zoom)}
+        >
+          <Icon name="zoom" />
         </Button>
       </div>
-      <p className="diagram-text">{step.diagramDescription}</p>
     </>
   );
 }
