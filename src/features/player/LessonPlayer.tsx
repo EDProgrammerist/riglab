@@ -1,3 +1,4 @@
+import { CompletionAction } from "../course/CompletionAction";
 import { useReducedMotion } from "motion/react";
 import type { Lesson } from "../../content/types";
 import { usePlayback } from "./usePlayback";
@@ -38,6 +39,9 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
         sources={lesson.sources}
         takeaways={lesson.takeaways}
       />
+      {state.index === lesson.steps.length - 1 && (
+        <CompletionAction id={lesson.id} />
+      )}
     </>
   );
 }

@@ -1,6 +1,9 @@
+import { Preferences } from "./Preferences";
+import { useProgress } from "../stores/progressStore";
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router";
 export function AppShell({ children }: { children: ReactNode }) {
+  const available = useProgress((s) => s.available);
   return (
     <>
       <a href="#main" className="skip">
@@ -27,8 +30,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav aria-label="Primary">
             <NavLink to="/learn/pc-anatomy">Learn</NavLink>
           </nav>
+          <Preferences />
         </div>
       </header>
+      {!available && (
+        <p role="status" className="wrap">
+          Storage unavailable. Changes apply to this session only.
+        </p>
+      )}
       <main id="main" className="wrap" tabIndex={-1}>
         {children}
       </main>

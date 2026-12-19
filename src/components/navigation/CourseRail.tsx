@@ -1,9 +1,11 @@
+import { useProgress } from "../../stores/progressStore";
 import { useRef } from "react";
 import { NavLink } from "react-router";
 import { chapters } from "../../content/chapters";
 import { lessons } from "../../content";
 import { Button } from "../ui/Button";
 function Curriculum({ onSelect }: { onSelect?: () => void }) {
+  const ids = useProgress((s) => s.data.completedLessonIds);
   return (
     <nav aria-label="Course" className="rail">
       <h2>Curriculum</h2>
@@ -13,12 +15,26 @@ function Curriculum({ onSelect }: { onSelect?: () => void }) {
           {lessons
             .filter((l) => l.chapter === id)
             .map((l) => (
-              <NavLink key={l.id} to={"/learn/" + l.id} onClick={onSelect}>
+              <NavLink
+                data-done={ids.includes(l.id)}
+                aria-description={ids.includes(l.id) ? "Completed" : undefined}
+                key={l.id}
+                to={"/learn/" + l.id}
+                onClick={onSelect}
+              >
                 {l.title}
               </NavLink>
             ))}
         </details>
       ))}
+      <p className="muted mt-4">
+        {ids.length} of {lessons.length} lessons complete
+      </p>
+      <progress
+        aria-label="Lessons completed"
+        value={ids.length}
+        max={lessons.length}
+      />
     </nav>
   );
 }

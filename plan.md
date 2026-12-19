@@ -120,10 +120,10 @@ Every task must end in a coherent testable change. Use the paths and type contra
 **Consumes:** Catalog, current step index and theme tokens.  
 **Produces:** Versioned SavedProgress store; `markComplete(id)`, `resetProgress()`, `setTheme(theme)`; progress indicators.
 
-- [ ] Write storage tests: defaults for missing/corrupt JSON, unknown version, invalid theme, wrong value types, deduplication and filtering unknown IDs; storage read exceptions and quota write failures do not throw. Use `riglab:v1`, containing only version, completedLessonIds and theme.
-- [ ] Implement guarded storage and Zustand store. Preserve validated existing state, update cross-route UI, derive progress from unique valid completed IDs and total catalog size.
-- [ ] Test `final_step_requires_explicit_completion` (0/8 until click; click marks 1/8); `completion_idempotent` (repeat click not double counted); `completed_survives_reload`; `reset_requires_confirmation`; `theme_system_follows_os_and_explicit_overrides`. Implement completion button/next link, progress summary, reset confirmation, and light/dark/system control.
-- [ ] Run tests, typecheck, and browser reload/theme checks including simulated disabled storage. Expected: complete behavior works in current session even without persistence.
+- [x] Write storage tests: defaults for missing/corrupt JSON, unknown version, invalid theme, wrong value types, deduplication and filtering unknown IDs; storage read exceptions and quota write failures do not throw. Use `riglab:v1`, containing only version, completedLessonIds and theme.
+- [x] Implement guarded storage and Zustand store. Preserve validated existing state, update cross-route UI, derive progress from unique valid completed IDs and total catalog size.
+- [x] Test `final_step_requires_explicit_completion` (0/8 until click; click marks 1/8); `completion_idempotent` (repeat click not double counted); `completed_survives_reload`; `reset_requires_confirmation`; `theme_system_follows_os_and_explicit_overrides`. Implement completion button/next link, progress summary, reset confirmation, and light/dark/system control.
+- [x] Run tests, typecheck, and browser reload/theme checks including simulated disabled storage. Expected: complete behavior works in current session even without persistence.
 
 ### Task 5 — Illustration system and flagship anatomy lesson
 
