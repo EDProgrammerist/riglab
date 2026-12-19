@@ -1,5 +1,7 @@
-import { Link, Route, Routes } from "react-router";
-export function NotFound() {
+import { Link, Navigate, Route, Routes, useParams } from "react-router";
+import { getLesson } from "../content";
+import { LearnPage } from "../features/course/LearnPage";
+function NotFound() {
   return (
     <section className="intro">
       <span className="kicker">404</span>
@@ -9,22 +11,16 @@ export function NotFound() {
     </section>
   );
 }
+function LessonRoute() {
+  const { lessonId } = useParams();
+  const lesson = lessonId && getLesson(lessonId);
+  return lesson ? <LearnPage lesson={lesson} /> : <NotFound />;
+}
 export function AppRoutes() {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          <section className="intro">
-            <span className="kicker">RigLab / Field guide</span>
-            <h1>Inside a gaming PC</h1>
-            <p>
-              Follow a game from storage to the screen. Explore the parts that
-              process each frame and the systems that keep them running.
-            </p>
-          </section>
-        }
-      />
+      <Route path="/" element={<Navigate to="/learn/pc-anatomy" replace />} />
+      <Route path="/learn/:lessonId" element={<LessonRoute />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

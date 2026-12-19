@@ -25,7 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             RigLab
           </Link>
           <nav aria-label="Primary">
-            <NavLink to="/">Learn</NavLink>
+            <NavLink to="/learn/pc-anatomy">Learn</NavLink>
           </nav>
         </div>
       </header>
