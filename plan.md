@@ -196,6 +196,13 @@ Every task must end in a coherent testable change. Use the paths and type contra
 
 - [x] Verify the three-column lesson layout, compact phone controls, local search, illustrated stage, timeline and shared lab styling with browser comparisons and the full suite.
 
+### Task 11 — Research and implementation follow-up
+
+- [x] Verify project skills and browser tooling in docs/skills.md.
+- [ ] Measure the public reference and document evidence, design systems and limitations.
+- [ ] Reconcile specifications and scope with the existing application.
+- [ ] Implement and verify the remaining illustrated learning experience.
+
 ## 4. Development milestones and dependencies
 
 These are planning estimates for one developer working part-time; not promises. Illustration complexity, fact verification, browser QA and feedback cycles can increase them.
