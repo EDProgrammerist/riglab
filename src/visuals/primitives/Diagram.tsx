@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { motion } from "motion/react";
 import { Slab } from "./Hardware";
 export function Label({
   x,
@@ -75,20 +74,18 @@ export function Place({
   from?: { x: number; y: number };
 }) {
   return (
-    <motion.g
-      initial={
+    <g
+      className={reducedMotion ? undefined : "place-part"}
+      style={
         reducedMotion
-          ? false
-          : { x: from?.x ?? 0, y: from?.y ?? -30, opacity: 0 }
+          ? undefined
+          : {
+              translate: `${from?.x ?? 0}px ${from?.y ?? -30}px`,
+              animationDelay: `${delayMs ?? 0}ms`,
+            }
       }
-      animate={{ x: 0, y: 0, opacity: 1 }}
-      transition={{
-        duration: reducedMotion ? 0 : 0.5,
-        delay: reducedMotion ? 0 : (delayMs ?? 0) / 1000,
-        ease: [0.22, 0.72, 0.24, 1],
-      }}
     >
       {children}
-    </motion.g>
+    </g>
   );
 }

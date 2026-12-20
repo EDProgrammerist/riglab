@@ -1,4 +1,69 @@
 import { test, expect } from "@playwright/test";
+import { lessons } from "../../src/content";
+
+for (const lesson of lessons) {
+  test(`${lesson.id} starts immediately and resumes the paused frame`, async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto("/learn/" + lesson.id);
+    const diagram = page.getByRole("img");
+    await expect(diagram).toBeVisible();
+    // Settle the preview before testing a fresh Play.
+    await diagram.evaluate((svg) => {
+      for (const animation of svg.getAnimations({ subtree: true }))
+        animation.finish();
+    });
+    const play = page.getByRole("button", { name: "Play", exact: true });
+    const pause = page.getByRole("button", { name: "Pause", exact: true });
+    await play.click();
+    const animations = await diagram.evaluateHandle((svg) =>
+      svg
+        .getAnimations({ subtree: true })
+        .filter((a) => a.playState === "running"),
+    );
+    const frames = () =>
+      animations.evaluate(async (items) => {
+        await Promise.all(items.map((a) => a.ready));
+        return items.map((a) => ({
+          state: a.playState,
+          time: Number(a.currentTime),
+        }));
+      });
+    expect((await frames()).length).toBeGreaterThan(0);
+    await page.clock.fastForward(3000);
+    await pause.click();
+    await expect
+      .poll(async () =>
+        (await frames()).some(
+          (frame) => frame.state === "paused" && frame.time > 0,
+        ),
+      )
+      .toBe(true);
+    const frozen = await frames();
+    expect(
+      frozen.every(
+        (frame) => frame.state === "paused" || frame.state === "finished",
+      ),
+    ).toBe(true);
+    const duration = lesson.steps[0].durationMs;
+    await page.clock.fastForward(duration);
+    await expect(diagram).toHaveAccessibleName(lesson.steps[0].title);
+    expect(await frames()).toEqual(frozen);
+    await play.click();
+    await expect
+      .poll(async () =>
+        (await frames()).some(
+          (frame, i) =>
+            frame.state === "running" && frame.time > frozen[i]?.time,
+        ),
+      )
+      .toBe(true);
+    await page.clock.fastForward(duration - 3000);
+    await expect(diagram).toHaveAccessibleName(lesson.steps[1].title);
+  });
+}
+
 test("lesson playback", async ({ page }) => {
   await page.goto("/");
   const region = page.getByRole("region", { name: "Lesson playback" });

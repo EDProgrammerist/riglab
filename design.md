@@ -98,6 +98,8 @@ Use a 780ms eased camera move between steps with no entry motion. Keep controls,
 
 Play one deterministic step at a time. No autoplay on lesson entry. A single Play/Pause button controls automatic progression. Previous, Next, accessible named-step buttons, and Replay always work while paused. Manual step changes and route changes pause playback; Replay resets to the first step and stays paused. When the last step is reached, playback stops, and the learner must explicitly mark the lesson complete. Respect reduced-motion preferences: show state changes without movement and keep manual controls usable. Do not force quizzes to be timed.
 
+A fresh Play starts the current diagram animation immediately. Pause holds the frame, countdown and connector until Play resumes them. Replay and manual selection discard the paused position. During playback, show seconds until the next step and fill the connector toward it. Keep the countdown visible with reduced motion and update the connector only on step changes. The course bar counts completed lessons.
+
 Keyboard: Left/Right previous/next; Space toggles playback when focus is inside the playback region and not on a native input/button; R replays when focus is in the playback region. Never intercept shortcuts in inputs, dialogs, or other regions. Visible shortcut help is concise.
 
 ## 6. Content templates

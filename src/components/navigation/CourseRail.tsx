@@ -45,7 +45,7 @@ export function CourseRail({ onSelect }: { onSelect?: () => void }) {
         );
       })}
       <div className="rail-progress">
-        <span>Progress</span>
+        <span>Completed</span>
         <progress
           aria-label="Lessons completed"
           value={ids.length}

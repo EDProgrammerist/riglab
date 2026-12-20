@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { useId } from "react";
 export function Callout({
   x,
@@ -72,7 +71,7 @@ export function Flow({
           <path d="M0 0L12 6 0 12Z" fill={color} />
         </marker>
       </defs>
-      <motion.path
+      <path
         fill="none"
         stroke={color}
         strokeWidth="6"
@@ -80,14 +79,8 @@ export function Flow({
         strokeLinecap="round"
         d={path}
         markerEnd={`url(#${id})`}
-        initial={
-          reducedMotion ? false : { strokeDashoffset: 36, opacity: 0.35 }
-        }
-        animate={{ strokeDashoffset: 0, opacity: 1 }}
-        transition={{
-          duration: 0.65,
-          delay: reducedMotion ? 0 : (delayMs ?? 0) / 1000,
-        }}
+        className={reducedMotion ? undefined : "flow-path"}
+        style={{ animationDelay: `${delayMs ?? 0}ms` }}
       />
       {!reducedMotion && (
         <circle

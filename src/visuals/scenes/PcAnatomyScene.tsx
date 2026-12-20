@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import type { SceneProps } from "../types";
 import { Callout, Flow, Focus } from "../primitives/Annotations";
 import { Case, caseView } from "../primitives/Case";
@@ -164,13 +163,12 @@ export default function PcAnatomyScene({ variant, reducedMotion }: SceneProps) {
             </>
           )}
           {intro && (
-            <motion.rect
+            <rect
               width="390"
               height="390"
               fill="var(--steel)"
-              initial={{ opacity: reducedMotion ? 0 : 1 }}
-              animate={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
+              opacity="0"
+              className={reducedMotion ? undefined : "case-cover"}
             />
           )}
         </g>

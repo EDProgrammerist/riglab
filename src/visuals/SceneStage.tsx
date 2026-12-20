@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { LessonStep } from "../content/types";
 import { frameFor } from "./camera";
 import { DiagramViewport } from "./DiagramViewport";
@@ -8,10 +8,29 @@ import { Button } from "../components/ui/Button";
 export function SceneStage({
   step,
   reducedMotion,
+  playing,
+  paused,
 }: {
   step: Omit<LessonStep, "scene"> & { scene: string };
   reducedMotion: boolean;
+  playing?: boolean;
+  paused?: boolean;
 }) {
+  const camera = useRef<SVGGElement>(null);
+  const active = playing || paused;
+  useLayoutEffect(() => {
+    // CSS transitions, unlike keyframes, have no animation-play-state.
+    if (!paused || reducedMotion) return;
+    const transitions =
+      camera.current
+        ?.getAnimations?.({ subtree: true })
+        .filter((animation) => animation instanceof CSSTransition) ?? [];
+    for (const animation of transitions) animation.pause();
+    return () => {
+      for (const animation of transitions)
+        if (animation.playState === "paused") animation.play();
+    };
+  }, [paused, reducedMotion]);
   const frame = frameFor(step.scene, step.variant);
   const [seated, setSeated] = useState(false);
   if (seated && !step.seatedDescription) setSeated(false);
@@ -43,15 +62,21 @@ export function SceneStage({
       }
     >
       <g
+        ref={camera}
         className={reducedMotion ? undefined : "lesson-camera"}
         transform={frame.transform}
       >
-        <Scene
-          variant={step.variant}
-          description={description}
-          seated={seated}
-          reducedMotion={reducedMotion}
-        />
+        <g
+          key={active ? "playing" : "preview"}
+          className={active && !reducedMotion ? "diagram-entry" : undefined}
+        >
+          <Scene
+            variant={step.variant}
+            description={description}
+            seated={seated}
+            reducedMotion={reducedMotion}
+          />
+        </g>
       </g>
     </DiagramViewport>
   );

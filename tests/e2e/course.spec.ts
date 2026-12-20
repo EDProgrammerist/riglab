@@ -5,9 +5,18 @@ test("direct load, full playback, explicit completion and next lesson", async ({
 }) => {
   await page.clock.install();
   await page.goto("/learn/pc-anatomy");
+  const completed = page.getByRole("progressbar", {
+    name: "Lessons completed",
+  });
   await page.getByRole("button", { name: "Play", exact: true }).click();
-  for (const step of lessons[0].steps.slice(0, -1))
+  for (const step of lessons[0].steps.slice(0, -1)) {
+    await expect(page.getByRole("timer")).toHaveText(
+      `Next in ${Math.ceil(step.durationMs / 1000)}s`,
+    );
     await page.clock.fastForward(step.durationMs);
+  }
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await expect(completed).toHaveAttribute("value", "0");
   await expect(
     page.getByRole("button", { name: "Play", exact: true }),
   ).toBeDisabled();
@@ -15,6 +24,7 @@ test("direct load, full playback, explicit completion and next lesson", async ({
     page.getByRole("button", { name: "Progress 0/8" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Mark complete" }).click();
+  await expect(completed).toHaveAttribute("value", "1");
   await page.getByRole("link", { name: /Next lesson/ }).press("Enter");
   await expect(page).toHaveURL(/cpu-basics$/);
   await page.reload();

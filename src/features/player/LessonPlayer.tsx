@@ -38,7 +38,7 @@ function LessonHeader({ lesson }: { lesson: Lesson }) {
   );
 }
 export function LessonPlayer({ lesson }: { lesson: Lesson }) {
-  const { state, dispatch, shortcut } = usePlayback(lesson);
+  const { state, dispatch, shortcut, secondsLeft } = usePlayback(lesson);
   const step = lesson.steps[state.index];
   const reducedMotion = useReducedMotion() ?? false;
   const controls = { steps: lesson.steps, state, dispatch };
@@ -46,6 +46,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     <section
       aria-label="Lesson playback"
       className="player"
+      data-paused={state.paused}
       tabIndex={0}
       onKeyDown={shortcut}
     >
@@ -57,9 +58,14 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             {step.title}
           </div>
           <Transport {...controls} />
-          <SceneStage step={step} reducedMotion={reducedMotion} />
+          <SceneStage
+            step={step}
+            reducedMotion={reducedMotion}
+            playing={state.playing}
+            paused={state.paused}
+          />
         </div>
-        <Timeline {...controls} />
+        <Timeline {...controls} secondsLeft={secondsLeft} />
       </article>
       <div className="sr-only" aria-live={state.playing ? "off" : "polite"}>
         {step.title}

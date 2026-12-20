@@ -27,6 +27,23 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
+test("pause preserves the countdown and fractional step time", () => {
+  start();
+  const seconds = Math.ceil(duration / 1000);
+  expect(screen.getByRole("timer")).toHaveTextContent(`Next in ${seconds}s`);
+  advance(1250);
+  expect(screen.getByRole("timer")).toHaveTextContent(
+    `Next in ${seconds - 1}s`,
+  );
+  fireEvent.click(button("Pause"));
+  advance(duration);
+  expect(screen.getByRole("timer")).toHaveTextContent(`${seconds - 1}s`);
+  fireEvent.click(button("Play"));
+  advance(duration - 1251);
+  expect(button("Meet the system")).toHaveAttribute("aria-current", "step");
+  advance(1);
+  expect(button("Find the board")).toHaveAttribute("aria-current", "step");
+});
 test("play_advances_once_per_duration", () => {
   start();
   advance(duration - 1);

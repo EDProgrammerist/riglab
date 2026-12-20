@@ -12,7 +12,7 @@
 | Routing | React Router | Shareable lesson/lab URLs, browser navigation and not-found handling |
 | CSS | Tailwind CSS + semantic CSS custom properties | Responsive three-column grid with shared paper and ink tokens |
 | Artwork | Original React SVG components | Lightweight, crisp, state-driven technical diagrams |
-| Motion | Motion for React | Simple transitions; not the playback state machine |
+| Motion | Motion for React, CSS, Web Animations | Reduced-motion preference, diagram animation and transition playback |
 | State | React reducers/local state; Zustand for persistent cross-route preferences | Keep rapidly changing scene state local; small durable progress store |
 | Content | Typed TypeScript lesson records | Compile-time validation and no raw HTML or remote CMS |
 | Storage | Browser localStorage via guarded adapter | No sign-in, backend, or database needed |
@@ -169,6 +169,7 @@ The reducer is the source of truth for a lesson; presentational animation never 
 export interface PlayerState {
   index: number;
   playing: boolean;
+  paused?: true;
 }
 export type PlayerAction =
   | { type: 'PLAY' } | { type: 'PAUSE' }
@@ -191,7 +192,7 @@ Invariants:
 - NEXT, PREVIOUS, GOTO, REPLAY and RESET pause. REPLAY/RESET select index 0.
 - PLAY at the final step remains paused (use Replay to start again).
 - TICK advances only while playing; reaching the last step stops automatically. No stale timeout after pause, manual seek, lesson change, unmount, or preference changes that affect scheduling.
-- One cancellable timeout per active step, held by a React effect; cleanup clearTimeout. Each Play begins that step's dwell interval again. Pause playback on hidden document to avoid surprise advancement.
+- Keep one cancellable timeout active in a React effect. Schedule countdown updates against the step deadline to avoid accumulating drift. Clear the timeout on cleanup. Save the remaining duration on pause, including when hidden. Resume the same diagram and deadline interval. Clear the saved position on navigation or replay.
 - Reduced motion controls visual transitions independently of the playback state; manually selected step is always immediately reflected in text.
 
 `usePlayback(lesson: Lesson)` exposes state, dispatch and shortcut actions to `LessonPlayer`; key player by lesson ID. Use fake timers in unit/integration tests for pause, rapid skip, final state and unmount.
@@ -273,6 +274,6 @@ Run the commands in CI with a pinned lockfile. CI must not publish a production 
 No Next.js / server-side rendering unless search indexability or a future server requirement justifies migration; no DB, auth, AI, price scraping or 3D runtime in v1. For a future 3D assembly lab, evaluate Three.js / React Three Fiber and Blender-authored glTF assets in a separate plan. Keep 2D lessons independent. A live parts catalog would require a licensed data source, factual validation, versioned hardware records, and its own architecture. Do not add them speculatively.
 ## Diagram state
 
-CSS offset paths reuse the local SVG flow geometry for finite directional pulses. CSS media queries disable these effects alongside the Motion reduced-motion contract. No additional timers, scene libraries or state transitions are required.
+CSS offset paths reuse the local SVG flow geometry for finite directional pulses. CSS media queries disable these effects alongside the Motion reduced-motion contract. A fresh Play remounts the scene inside the persistent camera. Pause preserves that scene, suspends CSS keyframes with animation-play-state and pauses active CSS transitions through the Web Animations API.
 
 [Runtime observations](docs/animation-system.md) support retaining React SVG and Motion for independent transitions. Keep the camera fixed while comparing seated and lifted parts. Across steps, use a persistent SVG group with scene-specific framing. DiagramViewport owns the shared lesson and lab SVG, zoom controls and accessible name. Native viewport scroll handles user panning and a cancellable transform bridges the fitted and enlarged layouts. Use local stage state for the comparison, reset it on step change and project it into the scene and SVG description. The comparison does not write progress or introduce a second clock.

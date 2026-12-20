@@ -591,11 +591,63 @@ progress::-webkit-progress-value {
   .focus-ring {
     animation: trace-focus 460ms ease-out;
   }
-  .steps button::before {
+  .diagram-entry {
+    transform-origin: center;
+    animation: enter-diagram 1100ms cubic-bezier(0.22, 0.72, 0.24, 1);
+  }
+  @keyframes enter-diagram {
+    from {
+      transform: scale(0.94);
+    }
+  }
+  .place-part {
+    animation: place-part 500ms cubic-bezier(0.22, 0.72, 0.24, 1) both;
+  }
+  @keyframes place-part {
+    from {
+      opacity: 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  .flow-path {
+    animation: draw-flow 650ms ease-out both;
+  }
+  @keyframes draw-flow {
+    from {
+      stroke-dashoffset: 36;
+      opacity: 0.35;
+    }
+  }
+  .case-cover {
+    animation: uncover 600ms ease-out;
+  }
+  @keyframes uncover {
+    from {
+      opacity: 1;
+    }
+  }
+  .steps:not([data-active]) button[data-past]::before {
     transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .steps[data-active] button[aria-current]::before {
+    animation: fill-step linear forwards;
+    animation-duration: inherit;
+  }
+  @keyframes fill-step {
+    to {
+      transform: scaleX(1);
+    }
   }
   .installed-parts {
     transition: opacity 400ms ease;
+  }
+  .board-part {
+    transition: transform 460ms ease-in-out;
+    @starting-style {
+      transform: translateY(0);
+    }
   }
   .callout.leader {
     animation-delay: 410ms;
@@ -624,6 +676,15 @@ progress::-webkit-progress-value {
   .ventilating .fan-rotor {
     transform-origin: 0 0;
     animation: turn 850ms ease-out;
+  }
+  .player[data-paused] .lesson-camera *,
+  .player[data-paused] .steps button[aria-current]::before {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .place-part {
+    translate: none !important;
   }
 }
 @keyframes leader-line {
@@ -778,9 +839,10 @@ progress::-webkit-progress-value {
   content: "";
   position: absolute;
   top: 11px;
-  left: 50%;
-  width: 100%;
-  height: 3px;
+  left: calc(50% + 12px);
+  width: calc(100% - 24px);
+  height: 4px;
+  z-index: 1;
   background: var(--accent);
   transform-origin: left;
   transform: scaleX(0);

@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { Mainboard } from "../primitives/Mainboard";
 import { Chip, Drive, MemoryStick } from "../primitives/Hardware";
 import { Label } from "../primitives/Diagram";
@@ -76,19 +75,15 @@ export function BoardComparison({
                   strokeDasharray="6 5"
                 />
               )}
-              <motion.g
-                initial={reducedMotion ? false : { y: 0 }}
-                animate={{ y: offset }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.46,
-                  delay: reducedMotion ? 0 : index * 0.065,
-                  ease: "easeInOut",
-                }}
+              <g
+                className={reducedMotion ? undefined : "board-part"}
+                transform={`translate(0 ${offset})`}
+                style={{ transitionDelay: `${index * 65}ms` }}
               >
                 <g transform={projection}>
                   <g transform={`translate(${x} ${y})`}>{shape}</g>
                 </g>
-              </motion.g>
+              </g>
               {!seated && (
                 <g className="leader callout">
                   <path

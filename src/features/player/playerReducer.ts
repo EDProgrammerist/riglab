@@ -1,6 +1,7 @@
 export interface PlayerState {
   index: number;
   playing: boolean;
+  paused?: true;
 }
 export type PlayerAction =
   | { type: "PLAY" }
@@ -35,9 +36,11 @@ export function reducePlayer(
     case "GOTO":
       return Number.isInteger(action.index) ? seek(action.index) : state;
     case "PLAY":
-      return { ...state, playing: state.index < last };
+      return { index: state.index, playing: state.index < last };
     case "PAUSE":
-      return { ...state, playing: false };
+      return state.playing
+        ? { index: state.index, playing: false, paused: true }
+        : state;
     case "TICK":
       return state.playing
         ? {

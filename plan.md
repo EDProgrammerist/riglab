@@ -215,6 +215,14 @@ Every task must end in a coherent testable change. Use the paths and type contra
 
 - [x] Compare touch layouts, improve diagram labels, controls and navigation, share zoom and fit with both labs, and verify the eight lessons and labs on phone and tablet.
 
+### Task 15 — Playback feedback
+
+- [x] Verify the countdown, active step progress, pause, seek and explicit course completion.
+
+### Task 16 — Immediate diagram playback and resume
+
+- [x] Verify fresh Play, paused frames and resumed timing across all eight lessons in Playwright.
+
 ## 4. Development milestones and dependencies
 
 These are planning estimates for one developer working part-time; not promises. Illustration complexity, fact verification, browser QA and feedback cycles can increase them.

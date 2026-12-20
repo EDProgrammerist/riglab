@@ -29,16 +29,31 @@ export function Transport({
     </div>
   );
 }
-export function Timeline({ steps, state: { index }, dispatch }: Controls) {
+export function Timeline({
+  steps,
+  state: { index, playing, paused },
+  dispatch,
+  secondsLeft,
+}: Controls & { secondsLeft: number }) {
+  const active = playing || paused;
   return (
     <div className="timeline">
       <div className="row">
         <h2 className="kicker">In this lesson</h2>
         <small>
+          {active && (
+            <>
+              <span role="timer">
+                {paused ? "Paused · " : "Next in "}
+                {secondsLeft}s
+              </span>{" "}
+              ·{" "}
+            </>
+          )}
           Step {index + 1} of {steps.length}
         </small>
       </div>
-      <div className="steps">
+      <div className="steps" data-active={active}>
         {steps.map((step, i) => (
           <button
             key={step.id}
@@ -46,6 +61,11 @@ export function Timeline({ steps, state: { index }, dispatch }: Controls) {
             title={step.title}
             aria-current={index === i ? "step" : undefined}
             data-past={i < index || undefined}
+            style={
+              active && i === index
+                ? { animationDuration: step.durationMs + "ms" }
+                : undefined
+            }
             onClick={() => dispatch({ type: "GOTO", index: i })}
           >
             <b aria-hidden="true" data-number={i + 1} />
