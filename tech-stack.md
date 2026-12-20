@@ -273,4 +273,6 @@ Run the commands in CI with a pinned lockfile. CI must not publish a production 
 No Next.js / server-side rendering unless search indexability or a future server requirement justifies migration; no DB, auth, AI, price scraping or 3D runtime in v1. For a future 3D assembly lab, evaluate Three.js / React Three Fiber and Blender-authored glTF assets in a separate plan. Keep 2D lessons independent. A live parts catalog would require a licensed data source, factual validation, versioned hardware records, and its own architecture. Do not add them speculatively.
 ## Diagram state
 
+CSS offset paths reuse the local SVG flow geometry for finite directional pulses. CSS media queries disable these effects alongside the Motion reduced-motion contract. No additional timers, scene libraries or state transitions are required.
+
 [Runtime observations](docs/animation-system.md) support retaining React SVG and Motion for independent transitions. Keep the camera fixed for the assembly comparison. Use local stage state for the comparison, reset it on step change and project it into the scene and SVG description. The comparison does not write progress or introduce a second clock.

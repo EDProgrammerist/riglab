@@ -15,7 +15,7 @@ export function Callout({
 }) {
   const edge = right ? 750 : 212;
   return (
-    <g stroke="var(--ink)" strokeWidth="2">
+    <g className="leader" stroke="var(--ink)" strokeWidth="2">
       <path
         fill="none"
         d={`M${x} ${y} L${edge} ${level}h${right ? 18 : -18}`}
@@ -47,10 +47,12 @@ export function Callout({
 }
 export function Flow({
   path,
+  delayMs,
   color,
   reducedMotion,
 }: {
   path: string;
+  delayMs?: number;
   color: string;
   reducedMotion: boolean;
 }) {
@@ -74,13 +76,30 @@ export function Flow({
         fill="none"
         stroke={color}
         strokeWidth="6"
-        strokeDasharray="12 7"
+        strokeDasharray="10 8"
+        strokeLinecap="round"
         d={path}
         markerEnd={`url(#${id})`}
-        initial={reducedMotion ? false : { strokeDashoffset: 76, opacity: 0 }}
+        initial={
+          reducedMotion ? false : { strokeDashoffset: 36, opacity: 0.35 }
+        }
         animate={{ strokeDashoffset: 0, opacity: 1 }}
         transition={{ duration: 0.65 }}
       />
+      {!reducedMotion && (
+        <circle
+          key={path}
+          r="7"
+          stroke="var(--surface-panel)"
+          strokeWidth="3"
+          fill={color}
+          className="flow-packet"
+          style={{
+            animationDelay: delayMs === undefined ? undefined : `${delayMs}ms`,
+            offsetPath: `path('${path}')`,
+          }}
+        />
+      )}
     </g>
   );
 }
@@ -104,6 +123,7 @@ export function Focus({
       rx="8"
       fill="none"
       stroke="var(--ink)"
+      className="focus-ring"
       strokeDasharray="7 4"
       strokeWidth="3"
     />

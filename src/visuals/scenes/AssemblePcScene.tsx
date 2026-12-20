@@ -20,7 +20,7 @@ export default function AssemblePcScene({
   const check = variant === "preflight";
   return (
     <>
-      <g transform="matrix(.85 .15 0 .9 480 101)">
+      <g className="bench" transform="matrix(.85 .15 0 .9 480 101)">
         <Case />
         {power && (
           <g transform="translate(34 301)">
@@ -29,6 +29,7 @@ export default function AssemblePcScene({
         )}
       </g>
       <g
+        className="bench"
         transform={
           loose
             ? "matrix(.83 .15 0 .85 60 122)"
@@ -72,26 +73,56 @@ export default function AssemblePcScene({
       ) : (
         <>
           <Label x={240} y={146}>
-            {check
-              ? "Review before startup"
-              : power
-                ? "Connection groups"
-                : card
-                  ? "Card clearance"
-                  : "Mounting points"}
+            {variant === "review"
+              ? "Build review"
+              : check
+                ? "Review before startup"
+                : power
+                  ? "Connection groups"
+                  : card
+                    ? "Card clearance"
+                    : "Mounting points"}
           </Label>
           {(power
-            ? check
+            ? check || variant === "review"
               ? ["Mounting", "Connections", "Fan clearance"]
               : ["Board power", "Graphics power", "Cooler fan"]
             : card
               ? ["GPU length", "Drive access"]
               : ["Board holes", "Case supports"]
           ).map((label, i) => (
-            <Label key={label} x={240} y={224 + i * 65}>
-              {check ? "□ " : ""}
-              {label}
-            </Label>
+            <g key={label} transform={`translate(66 ${191 + i * 65})`}>
+              <g className="leader" style={{ animationDelay: `${i * 65}ms` }}>
+                <rect
+                  width="350"
+                  height="49"
+                  rx="8"
+                  fill="var(--surface-panel)"
+                  stroke="var(--border)"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="27"
+                  cy="24"
+                  r="15"
+                  fill={check ? "var(--peach)" : "var(--accent-soft)"}
+                  stroke="var(--ink)"
+                  strokeWidth="2"
+                />
+                <text
+                  x="27"
+                  y="31"
+                  fontSize="20"
+                  textAnchor="middle"
+                  fill="var(--ink)"
+                >
+                  {i + 1}
+                </text>
+                <Label x={190} y={33}>
+                  {label}
+                </Label>
+              </g>
+            </g>
           ))}
           {variant === "connections" &&
             [

@@ -514,7 +514,7 @@ progress::-webkit-progress-value {
       transparent 23px
     );
   mask-image: radial-gradient(ellipse, #000, transparent 78%);
-  opacity: 0.75;
+  opacity: 0.92;
 }
 .stage > svg {
   position: absolute;
@@ -532,6 +532,109 @@ progress::-webkit-progress-value {
 }
 .stage:focus-visible {
   outline-offset: -4px;
+}
+.flow-packet {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heat-line {
+    animation: rise 620ms ease-out;
+  }
+  .capacity-fill {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: capacity 560ms ease-out;
+  }
+  .sample {
+    animation: shade-pixel 240ms ease-out both;
+  }
+  .flow-packet {
+    animation: transmit 820ms ease-in-out both;
+  }
+  .leader,
+  .notebook > h2,
+  .notebook > p:not(.diagram-text) {
+    animation: annotate 220ms ease-out both;
+  }
+  .focus-ring {
+    animation: trace-focus 460ms ease-out;
+  }
+  .steps button::before {
+    transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .supply-view {
+    transition: transform 460ms ease-in-out;
+  }
+  .steps b {
+    transition:
+      transform 300ms ease,
+      background-color 300ms ease;
+  }
+  .steps button[aria-current] b {
+    transform: scale(1.08);
+  }
+  .tilt-sign {
+    animation: tilt 600ms ease-in-out;
+  }
+  .ventilating .fan-rotor {
+    transform-origin: 0 0;
+    animation: turn 850ms ease-out;
+  }
+}
+@keyframes shade-pixel {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+@keyframes capacity {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes transmit {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes annotate {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes trace-focus {
+  from {
+    stroke-dashoffset: 44;
+    opacity: 0.25;
+  }
+}
+@keyframes tilt {
+  from {
+    transform: rotate(-18deg);
+  }
+}
+@keyframes turn {
+  from {
+    transform: rotate(-150deg);
+  }
+}
+.bench {
+  filter: drop-shadow(0px 9px 4px #392b2024);
 }
 .tower {
   filter: drop-shadow(0 14px 9px #543a2333);
@@ -613,6 +716,26 @@ progress::-webkit-progress-value {
   left: 50%;
   width: 100%;
   border-top: 1px solid var(--ink-muted);
+  pointer-events: none;
+}
+.steps button:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.steps button[data-past]::before {
+  transform: scaleX(1);
+}
+.steps button[data-past] b {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .steps button:hover:enabled {
   background: transparent;

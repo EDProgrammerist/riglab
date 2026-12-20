@@ -4,4 +4,8 @@ ArrowRight changed the first step, metrics, guide and SVG together. From CSS key
 
 SVG camera x/y changed from −473.34/−132.46 to −390.44/−168.87 with unchanged dimensions. CSS animations and transitions are verified. The entry contains requestAnimationFrame references. Which updates use that API, direct Web Animations calls, springs, transform origins and path interpolation remain unresolved. Reduced motion emulation still exposed guide and chip animations on step change.
 
+## RigLab behavior
+
+Step selection changes the note and active number immediately. The 220ms note entrance and 500ms timeline connector settle independently. An 820ms pulse follows the same SVG path as each static arrow. The second CPU transfer starts 520ms after the first. Raster rows appear at 42ms intervals, and front fan rotation lasts 850ms on intake. Reduced motion leaves the final diagram, connector and labels visible.
+
 Keep RigLab’s reducer in charge. Use 460ms placement and instant text changes. Skip movement under reduced motion. Pause controls govern lesson progression independently of one-shot diagram changes.

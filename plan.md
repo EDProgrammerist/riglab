@@ -203,6 +203,10 @@ Every task must end in a coherent testable change. Use the paths and type contra
 - [x] Reconcile specifications and scope with the existing application.
 - [x] Implement the exploded assembly comparison and verify both states, responsive rendering, keyboard, reduced motion and the full release suite.
 
+### Task 12 — Course illustration and motion pass
+
+- [x] Compare opening layouts and all eight lesson sequences, refine shared hardware drawings and step motion, verify keyboard, zoom, reduced motion and responsive layouts, and run release checks.
+
 ## 4. Development milestones and dependencies
 
 These are planning estimates for one developer working part-time; not promises. Illustration complexity, fact verification, browser QA and feedback cycles can increase them.

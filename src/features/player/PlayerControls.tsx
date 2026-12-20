@@ -45,6 +45,7 @@ export function Timeline({ steps, state: { index }, dispatch }: Controls) {
             aria-label={step.title}
             title={step.title}
             aria-current={index === i ? "step" : undefined}
+            data-past={i < index || undefined}
             onClick={() => dispatch({ type: "GOTO", index: i })}
           >
             <b aria-hidden="true" data-number={i + 1} />

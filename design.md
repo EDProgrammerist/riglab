@@ -139,6 +139,10 @@ A stylized case with front intake, top exhaust, and rear exhaust toggles. Show t
 ## 9. Definition of visual done
 
 At desktop and mobile sizes all eight lessons are coherent; every step has distinct useful state, readable callouts, relevant explanation, no unintended overflow or overlap, and predictable navigation. Both themes and reduced motion keep the same information and controls. Labs demonstrate the actual chosen state, including unknown inputs, reset, and disabled controls. The finished design has its own RigLab identity while retaining the calm, interactive educational quality of the reference.
+## Course illustration finish
+
+Keep one light direction across the case, socket and chip edges. Use dark connector recesses, contact strips, mounting hardware and small highlights to distinguish physical parts from diagram labels. Trace a single packet along each active flow over 820ms. Keep static directional arrows, labels and focus outlines when reduced motion is requested. Use a 220ms note entrance and a 300ms active timeline transition.
+
 ## Applied reference findings
 
 [Browser evidence](docs/reference-analysis.md) informs hierarchy and motion. Keep the diagram dominant. Use --surface-page (#f3ebdf / #201e1c), --ink (#241f1c / #fff5e6), --accent-soft (#d1e6b4 / #43573b) and --focus (#5350ac / #c7b8ff). Align spacing to 4px increments with optical adjustments at compact sizes. Use Plex Mono, 23–32px fluid lesson titles, 19px phone titles, 12–14px control text and 23-unit diagram tags. Use currentColor line icons with accessible button names.

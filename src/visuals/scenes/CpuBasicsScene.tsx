@@ -10,7 +10,46 @@ export default function CpuBasicsScene({ variant, reducedMotion }: SceneProps) {
   const review = variant === "review";
   return (
     <>
-      <Slab x={86} y={132} w={768} h={305} d={24} fill="var(--bay)">
+      <Slab x={86} y={132} w={768} h={305} d={24} fill="var(--board)">
+        <rect
+          x="21"
+          y="21"
+          width="726"
+          height="263"
+          rx="13"
+          fill="var(--surface-canvas)"
+          stroke="var(--outline)"
+          strokeWidth="3"
+        />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+          <path
+            key={i}
+            d={`M${275 + 26 * i} 23v17l20 20h30l12 12v23`}
+            fill="none"
+            stroke="var(--outline)"
+            strokeWidth="2"
+            opacity=".2"
+          />
+        ))}
+        {[12, 756].map((x) =>
+          [15, 286].map((y) => (
+            <circle
+              key={x + y}
+              cx={x}
+              cy={y}
+              r="5"
+              fill="var(--cpu)"
+              stroke="var(--outline)"
+            />
+          )),
+        )}
+        <path
+          d="M30 10H740"
+          stroke="var(--outline)"
+          strokeDasharray="12 9"
+          strokeWidth="8"
+          opacity=".65"
+        />
         {Array.from({ length: 28 }, (_, i) => (
           <rect
             key={i}
@@ -34,13 +73,31 @@ export default function CpuBasicsScene({ variant, reducedMotion }: SceneProps) {
       </Label>
       {intro ? (
         <>
-          <g transform="translate(140 187) scale(2.7)">
+          <g transform="translate(152 192) scale(2.7)">
             <Chip />
           </g>
-          <Unit x={536} y={174} label="Core A" color="var(--cpu)" />
-          <Unit x={536} y={310} label="Core B" color="var(--cpu)" />
+          <Place reducedMotion={reducedMotion}>
+            <Unit x={536} y={174} label="Core A" color="var(--cpu)" />
+            <Unit x={536} y={310} label="Core B" color="var(--cpu)" />
+          </Place>
+          {[174, 310].map((y) => (
+            <g key={y} transform={`translate(746 ${y})`}>
+              {[0, 1, 2, 3].map((i) => (
+                <rect
+                  key={i}
+                  y={22 * i}
+                  width="56"
+                  height="15"
+                  rx="2"
+                  fill="var(--ram)"
+                  stroke="var(--outline)"
+                  strokeWidth="2"
+                />
+              ))}
+            </g>
+          ))}
           <path
-            d="M362 221L533 174M362 355L533 390"
+            d="M378 221L533 174M378 355L533 390"
             stroke="var(--ink)"
             strokeDasharray="5 5"
             strokeWidth="2"
@@ -80,20 +137,23 @@ export default function CpuBasicsScene({ variant, reducedMotion }: SceneProps) {
           ).map((label, i) => (
             <Unit
               key={label}
-              x={116 + 259 * i}
+              x={133 + 245 * i}
               y={242}
               label={label}
               color={["var(--cpu)", "var(--board)", "var(--ram)"][i]}
             />
           ))}
           <Flow
-            path="M318 282H367"
+            key={variant}
+            path="M335 282H370"
             color="var(--ink)"
             reducedMotion={reducedMotion}
           />
           {variant !== "fetch-decode" && !cache && (
             <Flow
-              path="M577 282H626"
+              delayMs={520}
+              key={variant + "-output"}
+              path="M580 282H615"
               color="var(--ink)"
               reducedMotion={reducedMotion}
             />
@@ -101,12 +161,13 @@ export default function CpuBasicsScene({ variant, reducedMotion }: SceneProps) {
           {cache && (
             <>
               <Flow
-                path="M380 309H320"
+                delayMs={520}
+                path="M374 309H337"
                 color="var(--ink)"
                 reducedMotion={reducedMotion}
               />
               <path
-                d="M577 282H626"
+                d="M580 282H615"
                 stroke="var(--ink)"
                 strokeWidth="2"
                 strokeDasharray="4 6"
@@ -115,13 +176,13 @@ export default function CpuBasicsScene({ variant, reducedMotion }: SceneProps) {
           )}
           <Place key={variant} reducedMotion={reducedMotion}>
             <Focus
-              x={105}
+              x={122}
               y={218}
-              w={cache || variant === "fetch-decode" ? 478 : 730}
+              w={cache || variant === "fetch-decode" ? 464 : 709}
               h={126}
             />
           </Place>
-          <Label x={468} y={394}>
+          <Label x={470} y={393}>
             {exec
               ? "Inputs → arithmetic unit → register"
               : cache

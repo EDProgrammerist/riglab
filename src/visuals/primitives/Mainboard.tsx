@@ -36,15 +36,63 @@ export function Mainboard() {
           stroke="var(--outline)"
         />
       ))}
+      <path
+        d="M60 215H290l32 32h67m-329-26h226l32 32h71M23 314h72l16 16h160"
+        fill="none"
+        stroke="var(--outline)"
+        opacity=".6"
+        strokeWidth="2"
+      />
+      {Array.from({ length: 7 }, (_, i) => (
+        <g key={i} transform={`translate(${87 + i * 23} 9)`}>
+          <rect width="14" height="12" rx="2" />
+          <path d="M3 3h8" stroke="var(--steel)" strokeWidth="2" />
+        </g>
+      ))}
+      <rect x="330" y="276" width="66" height="55" rx="4" />
+      <path
+        d="M337 283h52m-52 8h52m-52 8h52m-52 8h52m-52 8h52m-52 8h52"
+        stroke="var(--steel)"
+        strokeWidth="3"
+      />
       <rect x="103" y="27" width="122" height="118" rx="6" />
       <rect x="112" y="35" width="104" height="102" fill="var(--steel)" />
+      <path
+        d="M120 44H208V128H120Z"
+        fill="none"
+        stroke="var(--outline)"
+        strokeWidth="5"
+        strokeDasharray="3 4"
+      />
+      <path
+        d="M225 34h9v115l-11 10h-15"
+        fill="none"
+        stroke="var(--outline)"
+        strokeWidth="4"
+      />
       {[277, 307, 337, 367].map((x) => (
         <rect key={x} x={x} y="32" width="15" height="146" rx="3" />
+      ))}
+      {[277, 307, 337, 367].map((x) => (
+        <path
+          key={x}
+          d={`M${x + 7} 32v11m0 8v112m0 4v11`}
+          stroke="var(--ram)"
+          strokeWidth="4"
+        />
       ))}
       <rect x="82" y="176" width="16" height="34" />
       <circle cx="191" cy="193" r="6" />
       {[235, 292].map((y) => (
         <rect key={y} x="47" y={y} width="276" height="17" rx="3" />
+      ))}
+      {[243, 300].map((y) => (
+        <path
+          key={y}
+          d={`M55 ${y}h45m10 0h202`}
+          stroke="var(--gpu)"
+          strokeWidth="4"
+        />
       ))}
     </Slab>
   );

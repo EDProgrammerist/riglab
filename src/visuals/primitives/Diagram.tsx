@@ -11,7 +11,14 @@ export function Label({
   children: ReactNode;
 }) {
   return (
-    <text x={x} y={y} fontSize="23" textAnchor="middle" fill="var(--ink)">
+    <text
+      x={x}
+      y={y}
+      fontSize="24"
+      fontWeight="600"
+      textAnchor="middle"
+      fill="var(--ink)"
+    >
       {children}
     </text>
   );
@@ -29,7 +36,20 @@ export function Unit({
 }) {
   return (
     <Slab x={x} y={y} w={184} h={82} d={14} fill={color}>
-      <text x="92" y="49" fontSize="22" textAnchor="middle">
+      <path
+        d="M12 14h30m7 0h10m66 54h46"
+        stroke="var(--outline)"
+        strokeWidth="3"
+        opacity=".5"
+      />
+      <path
+        d="M6 6H178V76H6Z"
+        fill="none"
+        stroke="var(--outline)"
+        opacity=".35"
+        strokeWidth="1.5"
+      />
+      <text x="92" y="49" fontSize="23" fontWeight="700" textAnchor="middle">
         {label}
       </text>
     </Slab>

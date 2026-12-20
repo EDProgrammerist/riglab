@@ -56,7 +56,7 @@ export function BoardComparison({
 }) {
   return (
     <>
-      <g transform={projection}>
+      <g className="bench" transform={projection}>
         <Mainboard />
       </g>
       {parts.map(

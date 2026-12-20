@@ -28,6 +28,13 @@ export function Case() {
           />
         ))}
       </Slab>
+      <path d="M18 390v11h48v-11m258 0v11h48v-11" fill="var(--outline)" />
+      <path d="M395 5l70-35v368l-70 35Z" fill="var(--outline)" opacity=".15" />
+      <path
+        d="M400 20l60-30M400 364l60-30"
+        stroke="var(--outline)"
+        strokeWidth="2"
+      />
       <g transform="matrix(.68 -.34 0 1 430 46)">
         <circle
           cy="-39"

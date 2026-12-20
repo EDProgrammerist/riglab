@@ -15,42 +15,42 @@ import {
 const parts = [
   {
     label: "Board",
-    x: 275,
-    y: 198,
+    x: 337,
+    y: 223,
     level: 184,
     right: false,
     step: "find-board",
   },
-  { label: "CPU", x: 386, y: 177, level: 65, right: false, step: "compute" },
-  { label: "GPU", x: 307, y: 328, level: 324, right: false, step: "compute" },
+  { label: "CPU", x: 417, y: 176, level: 65, right: false, step: "compute" },
+  { label: "GPU", x: 335, y: 339, level: 324, right: false, step: "compute" },
   {
     label: "PSU",
-    x: 288,
-    y: 421,
+    x: 319,
+    y: 417,
     level: 460,
     right: false,
     step: "supply-cool",
   },
   {
     label: "RAM",
-    x: 536,
-    y: 211,
+    x: 525,
+    y: 206,
     level: 141,
     right: true,
     step: "keep-data-close",
   },
   {
     label: "SSD",
-    x: 461,
-    y: 294,
+    x: 450,
+    y: 298,
     level: 289,
     right: true,
     step: "keep-data-close",
   },
   {
     label: "Fans",
-    x: 675,
-    y: 311,
+    x: 671,
+    y: 344,
     level: 398,
     right: true,
     step: "supply-cool",
@@ -105,8 +105,16 @@ export default function PcAnatomyScene({ variant, reducedMotion }: SceneProps) {
           strokeLinejoin="round"
         />
         <g transform={caseView}>
-          <Case />
+          <g className={power ? "ventilating" : undefined}>
+            <Case />
+          </g>
           <Board />
+          <path
+            d="M353 43v245q0 21-23 21h-83q-15 0-15 15v15h-31M346 43v237q0 21-23 21h-84q-15 0-15 15v15h-23"
+            fill="none"
+            stroke="var(--outline)"
+            strokeWidth="4"
+          />
           {board && <Focus x={25} y={19} w={330} h={263} />}
           <g opacity={board ? 0.4 : 1}>
             <g transform="translate(132 72)">

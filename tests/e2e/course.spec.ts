@@ -81,3 +81,37 @@ test("navigation recovers from a failed diagram download", async ({ page }) => {
     page.getByRole("heading", { name: "Hardware labs" }),
   ).toBeVisible({ timeout: 1500 });
 });
+
+test("instruction transfer animates once and respects reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/learn/cpu-basics");
+  const choose = () =>
+    page
+      .getByRole("button", { name: lessons[1].steps[1].title, exact: true })
+      .click();
+  const moving = () =>
+    page
+      .getByRole("img", { name: lessons[1].steps[1].title })
+      .evaluate((svg) =>
+        svg
+          .getAnimations({ subtree: true })
+          .some(
+            (a) =>
+              a.playState === "running" &&
+              a.effect instanceof KeyframeEffect &&
+              a.effect.getTiming().iterations === 1 &&
+              a.effect
+                .getKeyframes()
+                .some((frame) => "offsetDistance" in frame),
+          ),
+      );
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await choose();
+  expect(await moving()).toBe(true);
+  await expect.poll(moving).toBe(false);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await choose();
+  expect(await moving()).toBe(false);
+});

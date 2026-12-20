@@ -24,8 +24,8 @@ export function LessonNotebook({
             {last ? "Review" : index ? "Explore" : "Overview"}
           </b>
         </div>
-        <h2>{step.title}</h2>
-        <p>{step.explanation}</p>
+        <h2 key={step.id}>{step.title}</h2>
+        <p key={step.id + "-explanation"}>{step.explanation}</p>
         <p className="diagram-text">{step.diagramDescription}</p>
         <div className="idea">
           <Icon name="bulb" />

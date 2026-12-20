@@ -4,7 +4,7 @@ import { Callout } from "../primitives/Annotations";
 const points = [
   {
     label: "Socket",
-    x: 379,
+    x: 402,
     y: 190,
     right: false,
     level: 118,
@@ -12,13 +12,13 @@ const points = [
   },
   {
     label: "DIMM",
-    x: 586,
+    x: 609,
     y: 225,
     right: true,
     level: 152,
     part: "memory-slots",
   },
-  { label: "M.2", x: 318, y: 288, right: false, level: 280, part: "storage" },
+  { label: "M.2", x: 315, y: 288, right: false, level: 280, part: "storage" },
   {
     label: "PCIe",
     x: 311,
@@ -35,7 +35,7 @@ export default function MotherboardScene({
   const review = variant === "review";
   return (
     <>
-      <g transform="matrix(1 .19 -.16 1 256 78)">
+      <g className="bench" transform="matrix(1 .19 -.16 1 256 78)">
         <Mainboard />
         <BoardParts
           parts={review ? points.map((p) => p.part) : [variant]}
