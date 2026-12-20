@@ -200,8 +200,8 @@ Every task must end in a coherent testable change. Use the paths and type contra
 
 - [x] Verify project skills and browser tooling in docs/skills.md.
 - [x] Measure the public reference and document evidence, design systems and limitations.
-- [ ] Reconcile specifications and scope with the existing application.
-- [ ] Implement and verify the remaining illustrated learning experience.
+- [x] Reconcile specifications and scope with the existing application.
+- [ ] Implement the exploded assembly comparison and verify both states, responsive rendering, keyboard, reduced motion and the full release suite.
 
 ## 4. Development milestones and dependencies
 

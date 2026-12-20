@@ -2,7 +2,7 @@
 
 ## Repository purpose
 
-RigLab is an interactive, diagram-first educational web application that explains gaming PC components, how they communicate, and how a PC is assembled. It aims for polished technical storytelling inspired by Designed to Scale, but all UI, artwork, content, branding and implementation must be original. This repository's initial specification is documentation only until scaffolding is implemented.
+RigLab is an interactive, diagram-first educational web application that explains gaming PC components, how they communicate, and how a PC is assembled. It aims for polished technical storytelling inspired by Designed to Scale, but all UI, artwork, content, branding and implementation must be original. The MVP is implemented. Consult docs/reference-analysis.md for measured evidence and keep reference captures out of published assets. Verify both states of interactive diagrams with keyboard and reduced motion.
 
 ## Scope and required reading
 
