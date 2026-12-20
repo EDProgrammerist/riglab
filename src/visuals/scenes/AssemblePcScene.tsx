@@ -1,3 +1,4 @@
+import { BoardComparison } from "./BoardComparison";
 import type { SceneProps } from "../types";
 import { Case } from "../primitives/Case";
 import { Mainboard, BoardParts } from "../primitives/Mainboard";
@@ -6,9 +7,14 @@ import { Label, Place } from "../primitives/Diagram";
 import { Flow, Focus } from "../primitives/Annotations";
 export default function AssemblePcScene({
   variant,
+  seated,
   reducedMotion,
 }: SceneProps) {
-  const loose = variant === "prepare" || variant === "board-parts";
+  if (variant === "board-parts")
+    return (
+      <BoardComparison seated={seated === true} reducedMotion={reducedMotion} />
+    );
+  const loose = variant === "prepare";
   const card = !loose && variant !== "case-mount";
   const power = card && variant !== "gpu-storage";
   const check = variant === "preflight";
@@ -61,7 +67,7 @@ export default function AssemblePcScene({
       </g>
       {loose ? (
         <Label x={240} y={536}>
-          {variant === "prepare" ? "□ Manuals  □ Fit" : "Board components"}
+          {"□ Manuals  □ Fit"}
         </Label>
       ) : (
         <>

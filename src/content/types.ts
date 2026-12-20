@@ -22,6 +22,7 @@ export interface LessonStep {
   title: string;
   explanation: string;
   diagramDescription: string;
+  seatedDescription?: string;
   scene: SceneKey;
   variant: string;
   durationMs: number;

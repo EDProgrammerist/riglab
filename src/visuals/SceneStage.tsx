@@ -12,6 +12,11 @@ export function SceneStage({
 }) {
   const id = useId();
   const [zoom, setZoom] = useState(false);
+  const [seated, setSeated] = useState(false);
+  const description =
+    seated && step.seatedDescription
+      ? step.seatedDescription
+      : step.diagramDescription;
   const Scene = resolveScene(step.scene, step.variant);
   if (!Scene)
     return (
@@ -37,10 +42,11 @@ export function SceneStage({
             viewBox="0 0 960 600"
           >
             <title id={id + "t"}>{step.title}</title>
-            <desc id={id + "d"}>{step.diagramDescription}</desc>
+            <desc id={id + "d"}>{description}</desc>
             <Scene
               variant={step.variant}
-              description={step.diagramDescription}
+              description={description}
+              seated={seated}
               reducedMotion={reducedMotion}
             />
           </svg>
@@ -51,6 +57,11 @@ export function SceneStage({
           <i />
           Simplified schematic
         </span>
+        {step.seatedDescription && (
+          <Button className="compare-parts" onClick={() => setSeated(!seated)}>
+            {seated ? "Lift parts" : "Seat parts"}
+          </Button>
+        )}
         <Button
           aria-label={zoom ? "Fit diagram" : "Zoom in"}
           aria-pressed={zoom}

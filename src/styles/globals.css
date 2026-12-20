@@ -949,6 +949,11 @@ progress::-webkit-progress-value {
     min-height: 44px;
     padding: 0;
   }
+  .caption .compare-parts {
+    grid-column: 1/-1;
+    grid-row: 4;
+    width: 100%;
+  }
   .caption button {
     grid-column: 3;
     grid-row: 3;

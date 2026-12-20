@@ -30,3 +30,29 @@ test("manual navigation updates diagram", () => {
     screen.getByRole("img", { name: "Find the board" }),
   ).toHaveAccessibleDescription(lessons[0].steps[1].diagramDescription);
 });
+
+test("assembly comparison updates the diagram equivalent and resets on seek", async () => {
+  render(
+    <MemoryRouter initialEntries={["/learn/assemble-pc"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  const open = () =>
+    fireEvent.click(
+      screen.getByRole("button", { name: "Plan board components" }),
+    );
+  open();
+  const diagram = await screen.findByRole("img", {
+    name: "Plan board components",
+  });
+  expect(diagram).toHaveAccessibleDescription(/above/i);
+  fireEvent.click(screen.getByRole("button", { name: "Seat parts" }));
+  expect(diagram).toHaveAccessibleDescription(/CPU is seated/i);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Match mounting points" }),
+  );
+  open();
+  expect(
+    screen.getByRole("img", { name: "Plan board components" }),
+  ).toHaveAccessibleDescription(/above/i);
+});

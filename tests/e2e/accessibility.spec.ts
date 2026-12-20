@@ -27,3 +27,26 @@ for (const colorScheme of ["dark", "light"] as const) {
     }
   });
 }
+
+test("compare assembly positions and zoom independently on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+  await page.goto("/learn/assemble-pc");
+  await page
+    .getByRole("button", { name: "Plan board components", exact: true })
+    .click();
+  const image = page.getByRole("img", { name: "Plan board components" });
+  await expect(image).toHaveAccessibleDescription(/above/);
+  await page.getByRole("button", { name: "Seat parts" }).click();
+  await expect(image).toHaveAccessibleDescription(/CPU is seated/);
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  await page.getByRole("button", { name: "Fit diagram" }).click();
+  await page.getByRole("button", { name: "Lift parts" }).press("Enter");
+  await expect(image).toHaveAccessibleDescription(/above/);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});

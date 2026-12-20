@@ -45,7 +45,9 @@ export const assembly: Lesson = {
       explanation:
         "Identify the CPU, memory, cooler and M.2 locations. Some are easier to reach before the motherboard enters the case. Cooler hardware can affect the order.",
       diagramDescription:
-        "Processor, memory and SSD align with the loose board.",
+        "Compare the CPU, two memory modules and M.2 SSD above the board with their seated positions.",
+      seatedDescription:
+        "The CPU is seated in its socket, the two memory modules in parallel slots and the SSD below the CPU.",
       scene: "assemble-pc",
       variant: "board-parts",
       durationMs: 13000,
