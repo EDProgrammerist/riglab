@@ -7,3 +7,4 @@ playwright-report/
 *.local
 coverage/
 .agents/skills/
+/docs/reference/screenshots/*.png

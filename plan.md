@@ -199,7 +199,7 @@ Every task must end in a coherent testable change. Use the paths and type contra
 ### Task 11 — Research and implementation follow-up
 
 - [x] Verify project skills and browser tooling in docs/skills.md.
-- [ ] Measure the public reference and document evidence, design systems and limitations.
+- [x] Measure the public reference and document evidence, design systems and limitations.
 - [ ] Reconcile specifications and scope with the existing application.
 - [ ] Implement and verify the remaining illustrated learning experience.
 
