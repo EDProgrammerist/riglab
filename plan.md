@@ -211,6 +211,10 @@ Every task must end in a coherent testable change. Use the paths and type contra
 
 - [x] Measure reference motion, direct all eight lessons, animate manual zoom and fit, and verify interruptibility, keyboard panning, reduced motion and responsive framing.
 
+### Task 14 — Phone and tablet workbench
+
+- [x] Compare touch layouts, improve diagram labels, controls and navigation, share zoom and fit with both labs, and verify the eight lessons and labs on phone and tablet.
+
 ## 4. Development milestones and dependencies
 
 These are planning estimates for one developer working part-time; not promises. Illustration complexity, fact verification, browser QA and feedback cycles can increase them.

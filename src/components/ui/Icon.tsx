@@ -11,6 +11,7 @@ const paths = {
   replay: "M4 5v6h6M4 11a8 8 0 1 1 1 6",
   play: "M7 4v16l13-8z",
   pause: "M6 4h4v16H6zM15 4h4v16h-4z",
+  fit: "M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4",
   zoom: "M4 10V4h6M14 4h6v6M4 14v6h6M14 20h6v-6",
   file: "M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h5",
   folder: "M2 5h8l2 3h10v12H2Z",

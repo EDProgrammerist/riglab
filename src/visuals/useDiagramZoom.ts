@@ -42,7 +42,7 @@ export function useDiagramZoom(
         { transform: `translate(${x}px,${y}px) scale(${from.a / to.a})` },
         { transform: "none" },
       ],
-      { duration: 460, easing: "cubic-bezier(.35,0,.2,1)" },
+      { duration: zoom ? 420 : 360, easing: "cubic-bezier(.32,0,.18,1)" },
     );
     return () => animation.cancel();
   }, [zoom, focusX, focusY, reducedMotion]);

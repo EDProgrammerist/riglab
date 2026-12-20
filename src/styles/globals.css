@@ -98,6 +98,7 @@ button,
 select,
 summary {
   cursor: pointer;
+  touch-action: manipulation;
 }
 small,
 .muted {
@@ -493,6 +494,7 @@ progress::-webkit-progress-value {
   grid-column: 1/-1;
 }
 .stage {
+  container-type: inline-size;
   position: relative;
   isolation: isolate;
   align-self: stretch;
@@ -538,6 +540,27 @@ progress::-webkit-progress-value {
   height: auto;
   top: 0;
   left: 0;
+}
+@container (max-width: 540px) {
+  .stage .diagram-label {
+    font-size: 29px;
+  }
+  .stage .callout text {
+    font-size: 32px;
+  }
+  .stage .unit-label {
+    font-size: 28px;
+  }
+  .stage .match-label {
+    font-size: 28px;
+    font-weight: 600;
+  }
+}
+.stage[data-zoom="true"] {
+  overscroll-behavior-x: contain;
+}
+.zoom-control[aria-pressed="true"] {
+  background: var(--accent-soft);
 }
 .stage:focus-visible {
   outline-offset: -4px;
@@ -909,6 +932,7 @@ progress::-webkit-progress-value {
   background: var(--surface-canvas);
 }
 .lab-controls {
+  min-width: 0;
   padding: 24px;
   display: grid;
   gap: 12px;
@@ -916,6 +940,8 @@ progress::-webkit-progress-value {
   font-size: 15px;
 }
 .lab-controls select {
+  font-size: 16px;
+  border-radius: 8px;
   display: block;
   width: 100%;
   margin-top: 4px;
@@ -936,9 +962,6 @@ progress::-webkit-progress-value {
 @media (max-width: 900px) {
   .lab-grid {
     grid-template-columns: 100%;
-  }
-  .lab-controls {
-    padding: 16px;
   }
 }
 
@@ -961,13 +984,92 @@ progress::-webkit-progress-value {
 .lab-controls select {
   min-height: 44px;
 }
-.lab-controls select {
-  border-radius: 8px;
+.lab-diagram {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  padding: 8px;
 }
-.lab-grid .stage {
-  min-height: clamp(210px, 52vw, 490px);
+.lab-diagram .caption {
+  padding: 0 5px 5px;
+}
+.lab-diagram .stage {
+  min-height: 0;
+  aspect-ratio: 8/5;
+  width: 100%;
+}
+.part-pickers,
+.fan-switches {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.part-pickers label {
+  min-width: 0;
+}
+.lab-controls button {
+  font-size: 14px;
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .part-pickers {
+    grid-template-columns: 1fr 1.45fr 1.12fr;
+  }
+  .fan-switches {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lab-diagram .stage {
+    max-height: min(390px, 64svh);
+  }
+}
+@media (max-width: 1199px), (pointer: coarse) {
+  .topbar button,
+  .topbar nav a,
+  .topbar nav a[aria-current],
+  .theme select,
+  .caption button,
+  .transport button,
+  .actions button,
+  .steps button,
+  dialog button,
+  dialog a,
+  .objectives summary,
+  .objectives a,
+  .labs > a.kicker {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .labs > a.kicker {
+    display: inline-flex;
+    align-items: center;
+  }
+  .topbar .search,
+  .theme select {
+    justify-content: center;
+  }
+  dialog input,
+  .theme select {
+    font-size: 16px;
+  }
+  .transport svg,
+  .zoom-control svg {
+    width: 19px;
+    height: 19px;
+  }
+  .objectives a {
+    display: flex;
+    align-items: center;
+  }
+  .labs {
+    margin-top: 14px;
+  }
+  .lab-grid {
+    margin-top: 16px;
+  }
 }
 @media (max-width: 1199px) {
+  .lab-controls {
+    padding: 16px;
+  }
   .desktop {
     display: none;
   }
@@ -1006,17 +1108,47 @@ progress::-webkit-progress-value {
     white-space: nowrap;
   }
   .search {
-    width: 36px;
+    width: 44px;
   }
   .player {
     grid-template-columns: 100%;
   }
   .canvas .stage {
-    min-height: clamp(265px, 54vw, 460px);
+    min-height: min(clamp(265px, 54vw, 460px), 57svh);
   }
   .notes {
     grid-template-columns: 1.45fr 1fr;
     grid-template-rows: auto;
+  }
+  html {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .workspace {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .navigation small {
+    display: none;
+  }
+  .navigation .actions {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  .navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 9px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface-canvas);
+    border-top: 1px solid var(--border);
+    z-index: 4;
+  }
+  .actions button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .actions .primary span {
+    font-size: 12px;
   }
 }
 @media (max-width: 700px) {
@@ -1048,11 +1180,11 @@ progress::-webkit-progress-value {
     font-size: 19px;
   }
   .workspace {
-    padding: 10px 10px calc(80px + env(safe-area-inset-bottom));
+    padding: 8px 8px calc(84px + env(safe-area-inset-bottom));
   }
   .workbench {
-    padding: 9px;
-    gap: 10px;
+    padding: 6px;
+    gap: 8px;
   }
   .lesson-head {
     padding: 4px 5px 0;
@@ -1076,7 +1208,7 @@ progress::-webkit-progress-value {
     line-height: 1.45;
   }
   .canvas {
-    padding: 8px;
+    padding: 6px;
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 6px;
   }
@@ -1087,30 +1219,33 @@ progress::-webkit-progress-value {
   }
   .canvas .stage {
     grid-row: 2;
-    min-height: clamp(190px, 59vw, 340px);
+    min-height: min(clamp(190px, 59vw, 340px), 57svh);
   }
-  .caption {
+  .canvas .caption {
     display: contents;
   }
-  .caption span {
+  .canvas .caption > span {
     grid-row: 3;
     grid-column: 1;
-    font-size: 10px;
+    font-size: 11px;
     gap: 3px;
   }
-  .caption button,
+  .canvas .caption button,
   .transport button {
     width: 44px;
     height: 44px;
     min-height: 44px;
     padding: 0;
   }
-  .caption .compare-parts {
+  .canvas .caption .compare-parts {
     grid-column: 1/-1;
     grid-row: 4;
     width: 100%;
   }
-  .caption button {
+  .canvas .caption .zoom-control span {
+    display: none;
+  }
+  .canvas .caption button {
     grid-column: 3;
     grid-row: 3;
   }
@@ -1119,20 +1254,19 @@ progress::-webkit-progress-value {
     grid-column: 2;
     gap: 6px;
   }
-  .transport span,
-  .navigation small {
+  .transport span {
     display: none;
   }
   .timeline {
-    padding: 9px 7px;
+    padding: 10px 6px 6px;
   }
   .steps {
     margin-top: 4px;
   }
   .steps button {
-    min-height: 50px;
+    min-height: 54px;
     padding: 0;
-    font-size: 10px;
+    font-size: 12px;
   }
   .steps button span {
     display: none;
@@ -1140,7 +1274,7 @@ progress::-webkit-progress-value {
   .steps button[aria-current] span {
     display: block;
     position: absolute;
-    top: 30px;
+    top: 34px;
     white-space: nowrap;
     background: var(--surface-panel);
   }
@@ -1163,25 +1297,15 @@ progress::-webkit-progress-value {
   .notebook {
     font-size: 15px;
   }
-  .navigation {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 9px 12px calc(10px + env(safe-area-inset-bottom));
-    background: var(--surface-canvas);
-    border-top: 1px solid var(--border);
-    z-index: 4;
-  }
-  .actions button {
-    min-height: 44px;
-    font-size: 13px;
-  }
-  .actions .primary span {
-    font-size: 12px;
-  }
   .labs {
-    margin: 18px auto;
+    margin: 10px auto 24px;
+  }
+  .lab-grid {
+    margin-top: 12px;
+  }
+  .lab-controls {
+    padding: 14px;
+    gap: 10px;
   }
   .lab-controls select {
     max-width: 100%;

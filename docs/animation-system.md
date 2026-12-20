@@ -8,7 +8,7 @@ SVG camera x/y changed from −473.34/−132.46 to −390.44/−168.87 with unch
 
 Playwright sampled the opening lesson at 1440×900 after Right, Right, Left. On the first move the reference viewBox x position measured −473.41 at entry, −460.01 at 265ms, −425.79 at 411ms, −398.62 at 563ms and −390.44 at 906ms. Width stayed 583.13. The return movement settled between 919 and 1162ms. These samples show an eased pan. They do not establish the implementation or a universal zoom curve.
 
-RigLab previously kept the same 960×600 frame. Its new compositions combine modest zoom with translation over 780ms, with slower starts and finishes. Reserve closer inspection for explicit zoom. Step changes retarget the current transform and keep the player clock independent.
+RigLab previously kept the same 960×600 frame. Its new compositions combine modest zoom with translation over 780ms, with slower starts and finishes. Explicit zoom takes 420ms to open and 360ms to return. Both labs share the same transition and native scrolling as lessons. Step changes retarget the current transform and keep the player clock independent.
 
 ## RigLab behavior
 

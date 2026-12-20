@@ -85,7 +85,7 @@ Use custom, original SVG components drawn to a shared coordinate system. Favor s
 
 ### Guided framing
 
-Use a 780ms eased camera move between steps with no entry motion. Keep controls, notebook and timeline stationary. Zoom in centers the subject in a native scrollable viewport, preserving keyboard and touch panning. Fit diagram returns to the current composition over 460ms. Seeking while enlarged follows the new subject. Reduced motion shows the same end frames immediately.
+Use a 780ms eased camera move between steps with no entry motion. Keep controls, notebook and timeline stationary. Zoom in centers the subject in a native scrollable viewport, preserving keyboard and touch panning. Fit diagram returns to the current composition over 360ms. Seeking while enlarged follows the new subject. Reduced motion shows the same end frames immediately.
 
 ### Animation
 
@@ -143,6 +143,10 @@ A stylized case with front intake, top exhaust, and rear exhaust toggles. Show t
 ## 9. Definition of visual done
 
 At desktop and mobile sizes all eight lessons are coherent; every step has distinct useful state, readable callouts, relevant explanation, no unintended overflow or overlap, and predictable navigation. Both themes and reduced motion keep the same information and controls. Labs demonstrate the actual chosen state, including unknown inputs, reset, and disabled controls. The finished design has its own RigLab identity while retaining the calm, interactive educational quality of the reference.
+## Touch workbench
+
+Keep previous and next available along the bottom on stacked layouts through 940px. Reserve scroll clearance for the bar and safe area. Primary touch targets are at least 44px square at supported widths. Increase diagram lettering for narrow fitted viewports and keep a visible pan hint while enlarged. Lessons and both labs share zoom and fit, with native touch panning, keyboard scrolling and reduced motion. Keep lab inputs beside the diagram on landscape tablets and group related controls below on smaller screens.
+
 ## Course illustration finish
 
 Keep one light direction across the case, socket and chip edges. Use dark connector recesses, contact strips, mounting hardware and small highlights to distinguish physical parts from diagram labels. Trace a single packet along each active flow over 820ms. Keep static directional arrows, labels and focus outlines when reduced motion is requested. Use a 220ms note entrance and a 300ms active timeline transition.

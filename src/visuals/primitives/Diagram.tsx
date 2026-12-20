@@ -14,6 +14,7 @@ export function Label({
     <text
       x={x}
       y={y}
+      className="diagram-label"
       fontSize="24"
       fontWeight="600"
       textAnchor="middle"
@@ -49,7 +50,14 @@ export function Unit({
         opacity=".35"
         strokeWidth="1.5"
       />
-      <text x="92" y="49" fontSize="23" fontWeight="700" textAnchor="middle">
+      <text
+        className="unit-label"
+        x="92"
+        y="49"
+        fontSize="23"
+        fontWeight="700"
+        textAnchor="middle"
+      >
         {label}
       </text>
     </Slab>

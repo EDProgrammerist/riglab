@@ -50,11 +50,7 @@ export default function CompatibilityLab() {
     .filter((r) => r.status === "compatible")
     .map((r) => (r.id === "cpu-socket" ? "cpu-socket" : "memory-slots"));
   const diagram = (
-    <svg
-      viewBox="0 0 960 600"
-      role="img"
-      aria-label="Example board showing parts that match the selected specifications"
-    >
+    <>
       <g transform="matrix(1 .19 -.16 1 256 78)">
         <Mainboard />
         <BoardParts parts={fitted} reducedMotion />
@@ -67,44 +63,48 @@ export default function CompatibilityLab() {
           x={i ? 810 : 131}
           y={i ? 236 : 196}
           fill="var(--ink)"
+          className="match-label"
           fontSize="22"
           textAnchor="middle"
         >
           {labels[r.status]}
         </text>
       ))}
-    </svg>
+    </>
   );
   return (
     <LabLayout
       title="Component compatibility"
       notice="Fictional parts only. The diagram fits a part when its modeled attribute matches."
+      diagramLabel="Example board showing parts that match the selected specifications"
       diagram={diagram}
     >
-      <Picker
-        label="CPU"
-        value={parts.cpu?.id}
-        options={cpus}
-        onPick={(id) =>
-          setParts({ ...parts, cpu: cpus.find((p) => p.id === id) })
-        }
-      />
-      <Picker
-        label="Motherboard"
-        value={parts.board?.id}
-        options={boards}
-        onPick={(id) =>
-          setParts({ ...parts, board: boards.find((p) => p.id === id) })
-        }
-      />
-      <Picker
-        label="Memory"
-        value={parts.memory?.id}
-        options={modules}
-        onPick={(id) =>
-          setParts({ ...parts, memory: modules.find((p) => p.id === id) })
-        }
-      />
+      <div className="part-pickers">
+        <Picker
+          label="CPU"
+          value={parts.cpu?.id}
+          options={cpus}
+          onPick={(id) =>
+            setParts({ ...parts, cpu: cpus.find((p) => p.id === id) })
+          }
+        />
+        <Picker
+          label="Motherboard"
+          value={parts.board?.id}
+          options={boards}
+          onPick={(id) =>
+            setParts({ ...parts, board: boards.find((p) => p.id === id) })
+          }
+        />
+        <Picker
+          label="Memory"
+          value={parts.memory?.id}
+          options={modules}
+          onPick={(id) =>
+            setParts({ ...parts, memory: modules.find((p) => p.id === id) })
+          }
+        />
+      </div>
       <Status>{summarize(results)}</Status>
       {results.map((r) => (
         <div key={r.id}>
