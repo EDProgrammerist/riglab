@@ -107,31 +107,47 @@ export function BoardParts({
   return (
     <>
       {parts.includes("cpu-socket") && (
-        <Place reducedMotion={reducedMotion}>
+        <Place
+          delayMs={140}
+          from={{ x: 0, y: -52 }}
+          reducedMotion={reducedMotion}
+        >
           <g transform="translate(123 52)">
             <Chip />
           </g>
           <Focus x={98} y={21} w={132} h={130} />
         </Place>
       )}
-      {parts.includes("memory-slots") && (
-        <Place reducedMotion={reducedMotion}>
-          {[304, 364].map((x) => (
-            <g key={x} transform={`translate(${x} 44)`}>
+      {parts.includes("memory-slots") &&
+        [304, 364].map((x, i) => (
+          <Place
+            key={x}
+            delayMs={180 + i * 110}
+            from={{ x: 28, y: -45 }}
+            reducedMotion={reducedMotion}
+          >
+            <g transform={`translate(${x} 44)`}>
               <MemoryStick />
             </g>
-          ))}
-        </Place>
-      )}
+          </Place>
+        ))}
       {parts.includes("storage") && (
-        <Place reducedMotion={reducedMotion}>
+        <Place
+          delayMs={240}
+          from={{ x: 55, y: -12 }}
+          reducedMotion={reducedMotion}
+        >
           <g transform="translate(88 180)">
             <Drive />
           </g>
         </Place>
       )}
       {parts.includes("expansion") && (
-        <Place reducedMotion={reducedMotion}>
+        <Place
+          delayMs={310}
+          from={{ x: -35, y: -54 }}
+          reducedMotion={reducedMotion}
+        >
           <g transform="translate(43 246)">
             <GraphicsCard />
           </g>

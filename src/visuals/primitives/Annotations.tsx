@@ -15,7 +15,7 @@ export function Callout({
 }) {
   const edge = right ? 750 : 212;
   return (
-    <g className="leader" stroke="var(--ink)" strokeWidth="2">
+    <g className="leader callout" stroke="var(--ink)" strokeWidth="2">
       <path
         fill="none"
         d={`M${x} ${y} L${edge} ${level}h${right ? 18 : -18}`}
@@ -84,7 +84,10 @@ export function Flow({
           reducedMotion ? false : { strokeDashoffset: 36, opacity: 0.35 }
         }
         animate={{ strokeDashoffset: 0, opacity: 1 }}
-        transition={{ duration: 0.65 }}
+        transition={{
+          duration: 0.65,
+          delay: reducedMotion ? 0 : (delayMs ?? 0) / 1000,
+        }}
       />
       {!reducedMotion && (
         <circle

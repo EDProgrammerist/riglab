@@ -60,7 +60,10 @@ export function BoardComparison({
         <Mainboard />
       </g>
       {parts.map(
-        ({ label, x, y, lift, anchorX, anchorY, textX, textY, shape }) => {
+        (
+          { label, x, y, lift, anchorX, anchorY, textX, textY, shape },
+          index,
+        ) => {
           const offset = seated ? 0 : -lift;
           const endX = textX + (textX < anchorX ? 64 : -38);
           return (
@@ -74,10 +77,11 @@ export function BoardComparison({
                 />
               )}
               <motion.g
-                initial={false}
+                initial={reducedMotion ? false : { y: 0 }}
                 animate={{ y: offset }}
                 transition={{
                   duration: reducedMotion ? 0 : 0.46,
+                  delay: reducedMotion ? 0 : index * 0.065,
                   ease: "easeInOut",
                 }}
               >
@@ -86,7 +90,7 @@ export function BoardComparison({
                 </g>
               </motion.g>
               {!seated && (
-                <>
+                <g className="leader callout">
                   <path
                     d={`M${anchorX} ${anchorY - lift}L${(endX + anchorX) / 2} ${textY - 7}H${endX}`}
                     stroke="var(--ink)"
@@ -102,7 +106,7 @@ export function BoardComparison({
                   <Label x={textX} y={textY}>
                     {label}
                   </Label>
-                </>
+                </g>
               )}
             </g>
           );

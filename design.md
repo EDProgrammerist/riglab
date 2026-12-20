@@ -76,12 +76,16 @@ The left rail uses numbered chapter folders and a progress footer. The center pa
 
 Use custom, original SVG components drawn to a shared coordinate system. Favor simple 2.5D/isometric solids and recognizable hardware silhouettes (board, CPU package, DIMMs, GPU, cooler, case, PSU, SSD). Illustrations must teach a specific spatial or functional relationship, not simply decorate the page.
 
-- Each scene uses viewBox `0 0 960 600`, internal safe margin of 36 SVG units, consistent 2px stroke at base design size, and a stable camera during a lesson.
+- Each scene uses viewBox `0 0 960 600`, internal safe margin of 36 SVG units, consistent 2px stroke at base design size, and a persistent camera that eases between step-specific compositions. Keep the subject and its callouts in frame. Return to an overview for review.
 - Separate the base silhouette, ports/pins, callouts, highlights, flow paths, and labels into reusable parts.
 - Scene props derive from the selected step. Do not mutate component geometry or teach misleading spatial positions. Distinguish stylized schematic from literal connector layouts.
 - Use dashed arrows for directional flow, solid lines for callouts, part tags for identity, and a patterned outline for focus. Add a small legend only when needed.
 - Use modest depth and perspective (not photorealism). Avoid background blur, floating particle effects, and decorative animations that obscure content.
 - Every lesson has descriptive text equivalent for the current diagram. SVGs include title/description; interactive controls have native semantics outside the artwork.
+
+### Guided framing
+
+Use a 780ms eased camera move between steps with no entry motion. Keep controls, notebook and timeline stationary. Zoom in centers the subject in a native scrollable viewport, preserving keyboard and touch panning. Fit diagram returns to the current composition over 460ms. Seeking while enlarged follows the new subject. Reduced motion shows the same end frames immediately.
 
 ### Animation
 

@@ -6,6 +6,7 @@ export default function AirflowScene({ variant, reducedMotion }: SceneProps) {
   return (
     <>
       <Cooling
+        key={variant}
         front={["intake", "heatsink", "review"].includes(variant)}
         top={exhaust}
         rear={exhaust}

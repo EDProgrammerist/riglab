@@ -46,7 +46,7 @@ export default function MotherboardScene({
         .filter((p) => review || variant === "board-map" || p.part === variant)
         .map((p) => (
           <Callout
-            key={p.label}
+            key={variant + p.label}
             {...p}
             label={
               review

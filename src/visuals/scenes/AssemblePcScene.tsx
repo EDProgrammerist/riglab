@@ -24,7 +24,9 @@ export default function AssemblePcScene({
         <Case />
         {power && (
           <g transform="translate(34 301)">
-            <Supply />
+            <Place reducedMotion={reducedMotion} from={{ x: -90, y: 0 }}>
+              <Supply />
+            </Place>
           </g>
         )}
       </g>
@@ -36,7 +38,11 @@ export default function AssemblePcScene({
             : "matrix(.65 .115 0 .68 523 144)"
         }
       >
-        <Place key={loose ? "bench" : "mounted"} reducedMotion={reducedMotion}>
+        <Place
+          key={loose ? "bench" : "mounted"}
+          reducedMotion={reducedMotion}
+          from={loose ? undefined : { x: -210, y: -36 }}
+        >
           <Mainboard />
           {variant !== "prepare" && (
             <BoardParts
@@ -55,6 +61,7 @@ export default function AssemblePcScene({
           [12, 408].map((x) =>
             [12, 338].map((y) => (
               <circle
+                className="leader callout"
                 key={x + y * 500}
                 cx={x}
                 cy={y}
@@ -129,8 +136,9 @@ export default function AssemblePcScene({
               "M577 401H501V280H548",
               "M616 416H701V362",
               "M623 211H571V178",
-            ].map((path) => (
+            ].map((path, i) => (
               <Flow
+                delayMs={i * 240}
                 key={path}
                 path={path}
                 color="var(--ink)"

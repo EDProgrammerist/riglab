@@ -63,7 +63,23 @@ for (const width of [360, 768, 1024, 1440]) {
         await page
           .getByRole("button", { name: step.title, exact: true })
           .click();
-        await expect(page.getByRole("img", { name: step.title })).toBeVisible();
+        const diagram = page.getByRole("img", { name: step.title });
+        await expect(diagram).toBeVisible();
+        const clipped = await diagram.evaluate((svg) => {
+          const bounds = svg.getBoundingClientRect();
+          return Array.from(svg.querySelectorAll("text"))
+            .filter((label) => {
+              const box = label.getBoundingClientRect();
+              return (
+                box.left < bounds.left ||
+                box.right > bounds.right ||
+                box.top < bounds.top ||
+                box.bottom > bounds.bottom
+              );
+            })
+            .map((label) => label.textContent);
+        });
+        expect(clipped, step.title).toEqual([]);
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth),
         ).toBeLessThanOrEqual(width);

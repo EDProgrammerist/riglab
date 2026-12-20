@@ -43,7 +43,7 @@ export function Cooling({
           <GraphicsCard />
         </g>
         {fins && (
-          <g className="leader">
+          <g className="sink">
             <Slab x={95} y={72} w={135} h={108} d={13} fill="var(--steel)">
               {Array.from({ length: 11 }, (_, i) => (
                 <rect key={i} x={6 + i * 12} y="5" width="5" height="98" />
@@ -81,6 +81,7 @@ export function Cooling({
             Exhaust
           </Label>
           <Flow
+            delayMs={front ? 620 : 240}
             path="M460 263Q482 236 482 192V58"
             color="var(--warning)"
             reducedMotion={reducedMotion}
@@ -93,6 +94,7 @@ export function Cooling({
             Exhaust
           </Label>
           <Flow
+            delayMs={front ? 710 : 320}
             path="M384 242Q333 209 260 211H65"
             color="var(--warning)"
             reducedMotion={reducedMotion}

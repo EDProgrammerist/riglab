@@ -29,9 +29,51 @@ test("keyboard pans enlarged diagrams without seeking", async ({ page }) => {
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Zoom in" }).click();
   const viewport = page.getByRole("group", { name: "Diagram viewport" });
+  const start = await viewport.evaluate((el) => el.scrollLeft);
   await viewport.press("ArrowRight");
   await expect
     .poll(() => viewport.evaluate((el) => el.scrollLeft), { timeout: 1500 })
-    .toBeGreaterThan(0);
+    .toBeGreaterThan(start);
   await expect(page.getByRole("button", { name: "Previous" })).toBeDisabled();
+});
+
+test("zoom centers the selected motherboard part and fit restores the overview", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/learn/motherboard");
+  const stage = page.getByRole("group", { name: "Diagram viewport" });
+  const scroll = () => stage.evaluate((el) => el.scrollLeft);
+  const steps = page.locator(".steps button");
+  await steps.nth(2).click();
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  const memory = await scroll();
+  expect(memory).toBeGreaterThan(200);
+  await steps.nth(1).click();
+  expect(await scroll()).toBeLessThan(memory - 40);
+  await page.getByRole("button", { name: "Fit diagram" }).click();
+  expect(await scroll()).toBe(0);
+});
+
+test("the board moves between components and settles on the latest selection", async ({
+  page,
+}) => {
+  await page.goto("/learn/motherboard");
+  const diagram = page.getByRole("img");
+  await expect(diagram).toBeVisible();
+  const boardX = () =>
+    diagram.evaluate(
+      (svg) => svg.querySelector("rect")?.getBoundingClientRect().x ?? 0,
+    );
+  const steps = page.locator(".steps button");
+  const origin = await boardX();
+  await steps.nth(1).click();
+  await expect.poll(boardX).toBeGreaterThan(origin + 15);
+  await steps.nth(2).click();
+  await steps.last().click();
+  await expect
+    .poll(async () => Math.abs((await boardX()) - origin))
+    .toBeLessThan(1);
+  await expect(steps.last()).toHaveAttribute("aria-current", "step");
 });

@@ -63,7 +63,12 @@ export default function MemoryStorageScene({
         SSD · saved file
       </Label>
       {variant !== "storage" && variant !== "review" ? (
-        <Place key={variant} reducedMotion={reducedMotion}>
+        <Place
+          key={changed ? "updated" : "loaded"}
+          delayMs={changed ? 440 : 210}
+          reducedMotion={reducedMotion}
+          from={changed ? { x: -43, y: 0 } : { x: 0, y: 300 }}
+        >
           <Unit
             x={681}
             y={107}
@@ -76,7 +81,12 @@ export default function MemoryStorageScene({
           Empty
         </Label>
       )}
-      <Place key={saved ? "saved" : "original"} reducedMotion={reducedMotion}>
+      <Place
+        key={saved ? "saved" : "original"}
+        delayMs={saved ? 210 : 0}
+        from={saved ? { x: 0, y: -300 } : { x: -43, y: 0 }}
+        reducedMotion={reducedMotion}
+      >
         <Unit
           x={681}
           y={407}
@@ -98,7 +108,7 @@ export default function MemoryStorageScene({
           reducedMotion={reducedMotion}
         />
       )}
-      <Label x={647} y={307}>
+      <Label x={607} y={307}>
         {
           {
             "load-to-ram": "Read",

@@ -207,6 +207,10 @@ Every task must end in a coherent testable change. Use the paths and type contra
 
 - [x] Compare opening layouts and all eight lesson sequences, refine shared hardware drawings and step motion, verify keyboard, zoom, reduced motion and responsive layouts, and run release checks.
 
+### Task 13 — Guided camera and zoom
+
+- [x] Measure reference motion, direct all eight lessons, animate manual zoom and fit, and verify interruptibility, keyboard panning, reduced motion and responsive framing.
+
 ## 4. Development milestones and dependencies
 
 These are planning estimates for one developer working part-time; not promises. Illustration complexity, fact verification, browser QA and feedback cycles can increase them.

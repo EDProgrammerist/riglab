@@ -415,6 +415,12 @@ progress::-webkit-progress-value {
   gap: 12px;
   padding: 12px;
 }
+@media (min-width: 941px) {
+  .workbench {
+    align-self: start;
+    min-height: calc(100dvh - 75px);
+  }
+}
 .lesson-head {
   padding: 2px 14px 0;
 }
@@ -523,6 +529,9 @@ progress::-webkit-progress-value {
   font: 500 16px var(--mono);
   overflow: visible;
 }
+.stage[data-zoom="false"] {
+  overflow: clip;
+}
 .stage[data-zoom="true"] > svg {
   width: 145%;
   min-width: 720px;
@@ -562,8 +571,21 @@ progress::-webkit-progress-value {
   .steps button::before {
     transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .supply-view {
-    transition: transform 460ms ease-in-out;
+  .installed-parts {
+    transition: opacity 400ms ease;
+  }
+  .callout.leader {
+    animation-delay: 410ms;
+  }
+  .callout > path {
+    stroke-dasharray: 600;
+    animation: leader-line 380ms 410ms ease-out both;
+  }
+  .sink {
+    animation: install-sink 540ms ease-out both;
+  }
+  .lesson-camera {
+    transition: transform 780ms cubic-bezier(0.65, 0, 0.35, 1);
   }
   .steps b {
     transition:
@@ -579,6 +601,17 @@ progress::-webkit-progress-value {
   .ventilating .fan-rotor {
     transform-origin: 0 0;
     animation: turn 850ms ease-out;
+  }
+}
+@keyframes leader-line {
+  from {
+    stroke-dashoffset: 600;
+  }
+}
+@keyframes install-sink {
+  from {
+    opacity: 0;
+    transform: translate(-24px, -38px);
   }
 }
 @keyframes shade-pixel {

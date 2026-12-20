@@ -114,6 +114,7 @@ export default function CpuBasicsScene({ variant, reducedMotion }: SceneProps) {
                 color="var(--ram)"
               />
               <Flow
+                delayMs={240}
                 path={"M350 " + (y + 40) + "h236"}
                 color="var(--ink)"
                 reducedMotion={reducedMotion}
@@ -135,23 +136,30 @@ export default function CpuBasicsScene({ variant, reducedMotion }: SceneProps) {
               ? ["3 + 2", "ALU", "Store 5"]
               : ["Fetch", "Decode", "Execute"]
           ).map((label, i) => (
-            <Unit
-              key={label}
-              x={133 + 245 * i}
-              y={242}
-              label={label}
-              color={["var(--cpu)", "var(--board)", "var(--ram)"][i]}
-            />
+            <Place
+              key={variant + label}
+              delayMs={i * 120}
+              from={{ x: -12, y: 0 }}
+              reducedMotion={reducedMotion}
+            >
+              <Unit
+                x={133 + 245 * i}
+                y={242}
+                label={label}
+                color={["var(--cpu)", "var(--board)", "var(--ram)"][i]}
+              />
+            </Place>
           ))}
           <Flow
             key={variant}
+            delayMs={180}
             path="M335 282H370"
             color="var(--ink)"
             reducedMotion={reducedMotion}
           />
           {variant !== "fetch-decode" && !cache && (
             <Flow
-              delayMs={520}
+              delayMs={730}
               key={variant + "-output"}
               path="M580 282H615"
               color="var(--ink)"
@@ -161,7 +169,7 @@ export default function CpuBasicsScene({ variant, reducedMotion }: SceneProps) {
           {cache && (
             <>
               <Flow
-                delayMs={520}
+                delayMs={730}
                 path="M374 309H337"
                 color="var(--ink)"
                 reducedMotion={reducedMotion}

@@ -116,7 +116,7 @@ export default function PcAnatomyScene({ variant, reducedMotion }: SceneProps) {
             strokeWidth="4"
           />
           {board && <Focus x={25} y={19} w={330} h={263} />}
-          <g opacity={board ? 0.4 : 1}>
+          <g className="installed-parts" opacity={board ? 0.4 : 1}>
             <g transform="translate(132 72)">
               <Chip />
             </g>
@@ -184,7 +184,7 @@ export default function PcAnatomyScene({ variant, reducedMotion }: SceneProps) {
         )
         .map((p) => (
           <Callout
-            key={p.label}
+            key={variant + p.label}
             {...p}
             x={66 + p.x * 0.86}
             y={28 + p.y * 0.86}

@@ -1,5 +1,7 @@
 import { Suspense, useId, useState } from "react";
 import type { LessonStep } from "../content/types";
+import { frameFor } from "./camera";
+import { useDiagramZoom } from "./useDiagramZoom";
 import { resolveScene } from "./sceneRegistry";
 import { Icon } from "../components/ui/Icon";
 import { Button } from "../components/ui/Button";
@@ -11,8 +13,14 @@ export function SceneStage({
   reducedMotion: boolean;
 }) {
   const id = useId();
-  const [zoom, setZoom] = useState(false);
+  const frame = frameFor(step.scene, step.variant);
+  const { viewport, drawing, bridge, zoom, toggleZoom } = useDiagramZoom(
+    frame.focusX,
+    frame.focusY,
+    reducedMotion,
+  );
   const [seated, setSeated] = useState(false);
+  if (seated && !step.seatedDescription) setSeated(false);
   const description =
     seated && step.seatedDescription
       ? step.seatedDescription
@@ -28,6 +36,7 @@ export function SceneStage({
   return (
     <>
       <div
+        ref={viewport}
         className="stage"
         data-zoom={zoom}
         tabIndex={zoom ? 0 : undefined}
@@ -36,6 +45,7 @@ export function SceneStage({
       >
         <Suspense fallback={<p role="status">Loading diagram…</p>}>
           <svg
+            ref={drawing}
             role="img"
             aria-labelledby={id + "t"}
             aria-describedby={id + "d"}
@@ -43,12 +53,19 @@ export function SceneStage({
           >
             <title id={id + "t"}>{step.title}</title>
             <desc id={id + "d"}>{description}</desc>
-            <Scene
-              variant={step.variant}
-              description={description}
-              seated={seated}
-              reducedMotion={reducedMotion}
-            />
+            <g ref={bridge}>
+              <g
+                className={reducedMotion ? undefined : "lesson-camera"}
+                transform={frame.transform}
+              >
+                <Scene
+                  variant={step.variant}
+                  description={description}
+                  seated={seated}
+                  reducedMotion={reducedMotion}
+                />
+              </g>
+            </g>
           </svg>
         </Suspense>
       </div>
@@ -65,7 +82,7 @@ export function SceneStage({
         <Button
           aria-label={zoom ? "Fit diagram" : "Zoom in"}
           aria-pressed={zoom}
-          onClick={() => setZoom(!zoom)}
+          onClick={toggleZoom}
         >
           <Icon name="zoom" />
         </Button>

@@ -142,7 +142,11 @@ export default function GpuFrameScene({ variant, reducedMotion }: SceneProps) {
             <GraphicsCard />
           </g>
           <g transform="translate(385 159) scale(.76)">
-            <Place reducedMotion={reducedMotion}>
+            <Place
+              reducedMotion={reducedMotion}
+              from={{ x: -100, y: 0 }}
+              delayMs={170}
+            >
               <Unit x={0} y={0} label="Draw" color="var(--gpu)" />
             </Place>
           </g>
@@ -173,10 +177,17 @@ export default function GpuFrameScene({ variant, reducedMotion }: SceneProps) {
           <g transform={`translate(264 248) rotate(${index === 0 ? 0 : 18})`}>
             <Sign pixels={index >= 3} wire={index === 2} />
           </g>
-          <g transform={`translate(692 248) rotate(${index === 3 ? 0 : 18})`}>
-            <Place key={variant} reducedMotion={reducedMotion}>
-              <g className={index === 0 ? "tilt-sign" : undefined}>
-                <Sign pixels={index >= 2} />
+          <g transform="translate(692 248)">
+            <Place
+              key={variant}
+              reducedMotion={reducedMotion}
+              delayMs={index === 4 ? 290 : 0}
+              from={index === 4 ? { x: -428, y: 0 } : undefined}
+            >
+              <g transform={index === 3 ? undefined : "rotate(18)"}>
+                <g className={index === 0 ? "tilt-sign" : undefined}>
+                  <Sign pixels={index >= 2} />
+                </g>
               </g>
             </Place>
           </g>
@@ -185,6 +196,7 @@ export default function GpuFrameScene({ variant, reducedMotion }: SceneProps) {
       {index !== 3 && (
         <Flow
           key={variant}
+          delayMs={index === 1 ? 300 : 120}
           path={index === 1 ? "M365 264H545" : "M424 248H532"}
           reducedMotion={reducedMotion}
           color="var(--ink)"

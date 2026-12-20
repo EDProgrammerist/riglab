@@ -57,11 +57,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             {step.title}
           </div>
           <Transport {...controls} />
-          <SceneStage
-            key={step.seatedDescription ? step.id : "standard"}
-            step={step}
-            reducedMotion={reducedMotion}
-          />
+          <SceneStage step={step} reducedMotion={reducedMotion} />
         </div>
         <Timeline {...controls} />
       </article>
